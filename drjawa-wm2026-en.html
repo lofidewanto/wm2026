@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>FIFA World Cup 2026 - Premium Analysis</title>
+<style>
+/* =============================================
+   LIGHT THEME – MOBILE FIRST
+   ============================================= */
+:root {
+  --bg:       #f4f6fb;
+  --bg2:      #eef1f8;
+  --card:     #ffffff;
+  --card2:    #f0f3fa;
+  --accent:   #1a56db;
+  --accent2:  #7c3aed;
+  --gold:     #d97706;
+  --silver:   #6b7280;
+  --bronze:   #b45309;
+  --text:     #111827;
+  --text2:    #374151;
+  --muted:    #6b7280;
+  --danger:   #dc2626;
+  --success:  #16a34a;
+  --border:   #dde3f0;
+  --shadow:   0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-md:0 2px 8px rgba(0,0,0,0.09), 0 8px 24px rgba(0,0,0,0.06);
+  --gradient1: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+  --gradient2: linear-gradient(135deg, #0891b2 0%, #1a56db 100%);
+  --gradient3: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  --hero-bg:  linear-gradient(145deg, #1e40af 0%, #5b21b6 60%, #831843 100%);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-text-size-adjust: 100%; overflow-x: hidden; min-height: 100vh;
+}
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+}
+nav .container {
+  display: flex; align-items: center; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding: 0 16px; height: 52px;
+}
+nav .container::-webkit-scrollbar { display: none; }
+nav .logo {
+  font-weight: 800; font-size: 15px; margin-right: 18px;
+  white-space: nowrap; flex-shrink: 0;
+  background: var(--gradient1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 12.5px;
+  font-weight: 500; white-space: nowrap; padding: 6px 10px;
+  border-radius: 8px; transition: background .15s, color .15s; flex-shrink: 0;
+}
+nav a:hover { background: var(--bg2); color: var(--accent); }
+.hero {
+  background: var(--hero-bg); padding: 48px 16px 40px;
+  text-align: center; color: #fff; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 900; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 8px; text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.hero .subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.82); margin-bottom: 28px; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 8px; max-width: 480px; margin: 0 auto;
+}
+.hero-meta .item {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px; padding: 10px 6px; text-align: center;
+}
+.hero-meta .num { font-size: 1.4rem; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.hero-meta .label { font-size: 9px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; display: block; }
+section { padding: 36px 0; }
+section:nth-child(even) { background: var(--bg); }
+section:nth-child(odd) { background: var(--bg2); }
+h2 {
+  font-size: 1.25rem; font-weight: 800; color: var(--text);
+  margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+h2 span { color: var(--accent); }
+h2::before { content: ''; display: block; width: 4px; height: 22px; background: var(--gradient1); border-radius: 2px; flex-shrink: 0; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--accent2); margin: 18px 0 10px; }
+h4 { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 14px 0 7px; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+.card-small { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+.kpi {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow);
+}
+.kpi .value { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.kpi .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 5px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 340px; }
+th {
+  background: var(--bg2); color: var(--muted); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700;
+  padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(26,86,219,0.03); }
+.progress { background: var(--bg2); border-radius: 99px; height: 8px; overflow: hidden; margin: 4px 0; }
+.progress-bar { height: 100%; border-radius: 99px; background: var(--gradient2); }
+.progress-accent { background: var(--gradient1); }
+.progress-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700; margin: 2px; }
+.tag-green { background: #dcfce7; color: #16a34a; }
+.tag-blue  { background: #dbeafe; color: #1d4ed8; }
+.tag-red   { background: #fee2e2; color: #dc2626; }
+.tag-gold  { background: #fef3c7; color: #d97706; }
+.groups-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.group-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+}
+.group-card .g-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.group-badge {
+  background: var(--gradient1); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 99px;
+}
+.group-card ul { list-style: none; }
+.group-card li {
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px; display: flex; align-items: center; gap: 8px; color: var(--text2);
+}
+.group-card li:last-child { border-bottom: none; }
+.seed { font-size: 9.5px; color: var(--muted); margin-left: auto; background: var(--bg2); padding: 2px 7px; border-radius: 99px; }
+.fav-item {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 8px; box-shadow: var(--shadow);
+}
+.fav-rank { font-size: 1.3rem; font-weight: 900; min-width: 32px; text-align: center; }
+.fav-rank.r1 { color: var(--gold); }
+.fav-rank.r2 { color: var(--silver); }
+.fav-rank.r3 { color: var(--bronze); }
+.fav-info { flex: 1; min-width: 0; }
+.fav-name { font-weight: 700; font-size: 0.95rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.fav-pct { font-size: 1.25rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.swot-box { padding: 14px; border-radius: 10px; }
+.swot-s { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.swot-w { background: #fff1f2; border: 1px solid #fecdd3; }
+.swot-o { background: #eff6ff; border: 1px solid #bfdbfe; }
+.swot-t { background: #fffbeb; border: 1px solid #fde68a; }
+.swot-box h4 { margin: 0 0 7px; font-size: 11px; }
+.swot-box ul { list-style: none; font-size: 12.5px; color: var(--text2); }
+.swot-box li { padding: 2px 0; }
+.swot-box li::before { content: "→ "; color: var(--muted); }
+.bar-chart { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-label { width: 80px; font-size: 12px; text-align: right; color: var(--text2); flex-shrink: 0; }
+.bar-track { flex: 1; height: 22px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 7px; font-size: 10.5px; font-weight: 700; color: #fff; }
+.venue-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.venue-item { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; display: flex; align-items: center; gap: 10px; }
+.venue-item .city { font-weight: 700; color: var(--text); font-size: 13px; }
+.venue-item .stadium { color: var(--muted); font-size: 11.5px; }
+.venue-item .cap { color: var(--accent); font-size: 11.5px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 11.5px; background: var(--card); }
+.exec-badge { display: inline-block; background: var(--gradient1); color: #fff; padding: 4px 14px; border-radius: 99px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.courtesy {
+  margin-top: 28px; padding: 20px 0 4px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.courtesy p { font-size: 13px; color: var(--muted); }
+.courtesy strong { color: var(--accent2); font-size: 15px; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.card, .group-card, .fav-item, .kpi { animation: fadeUp .4s ease both; }
+@media (min-width: 520px) {
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .groups-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .venue-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 820px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 72px 24px 56px; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-meta { grid-template-columns: repeat(5, 1fr); max-width: 560px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 1.55rem; margin-bottom: 24px; }
+  .card { padding: 24px; margin-bottom: 20px; }
+  .card-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .groups-grid { grid-template-columns: repeat(3, 1fr); }
+  .venue-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-label { width: 110px; font-size: 13px; }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<span class="logo">⚽ WC 2026</span>
+<a href="#overview">Overview</a>
+<a href="#groups">Groups</a>
+<a href="#germany">Germany</a>
+<a href="#favorites">Favorites</a>
+<a href="#betting">Betting</a>
+<a href="#knockout">Knockout</a>
+<a href="#stats">Stats</a>
+<a href="#summary">Summary</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="container">
+<h1>FIFA World Cup 2026</h1>
+<p class="subtitle">USA • Mexico • Canada | June 11 – July 19, 2026</p>
+<div class="hero-meta">
+<div class="item"><span class="num">48</span><span class="label">Teams</span></div>
+<div class="item"><span class="num">104</span><span class="label">Matches</span></div>
+<div class="item"><span class="num">16</span><span class="label">Venues</span></div>
+<div class="item"><span class="num">12</span><span class="label">Groups</span></div>
+<div class="item"><span class="num">39</span><span class="label">Days</span></div>
+</div>
+</div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+<div class="container">
+<h2>1. <span>Tournament Overview</span></h2>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">23rd</div><div class="kpi-label">Edition</div></div>
+<div class="kpi"><div class="value">3</div><div class="kpi-label">Host Nations</div></div>
+<div class="kpi"><div class="value">48</div><div class="kpi-label">Teams (first time)</div></div>
+<div class="kpi"><div class="value">8</div><div class="kpi-label">Games to the Title</div></div>
+</div>
+
+<div class="card">
+<h3>Tournament Format</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>Format</th><th>Teams</th><th>Matches</th></tr>
+<tr><td>Group Stage</td><td>12 Groups of 4</td><td>48</td><td>72</td></tr>
+<tr><td>Round of 32</td><td>Knockout (new!)</td><td>32</td><td>16</td></tr>
+<tr><td>Round of 16</td><td>Knockout</td><td>16</td><td>8</td></tr>
+<tr><td>Quarterfinals</td><td>Knockout</td><td>8</td><td>4</td></tr>
+<tr><td>Semifinals</td><td>Knockout</td><td>4</td><td>2</td></tr>
+<tr><td>Final</td><td>Showdown</td><td>2</td><td>2</td></tr>
+</table>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:10px;">Qualification: Top 2 from each group + 8 best 3rd-placed teams → Round of 32</p>
+</div>
+
+<div class="card">
+<h3>Key Innovations vs. Previous World Cups</h3>
+<div class="card-grid">
+<div class="card-small">
+<strong>48 instead of 32 Teams</strong>
+<p style="font-size:13px;color:var(--muted)">First time in World Cup history. More nations, more diversity.</p>
+</div>
+<div class="card-small">
+<strong>3 Host Countries</strong>
+<p style="font-size:13px;color:var(--muted)">First ever tri-hosted World Cup: USA, Mexico, Canada. Mexico hosts for the 3rd time.</p>
+</div>
+<div class="card-small">
+<strong>Round of 32</strong>
+<p style="font-size:13px;color:var(--muted)">New knockout round between the group stage and Round of 16.</p>
+</div>
+<div class="card-small">
+<strong>104 Matches</strong>
+<p style="font-size:13px;color:var(--muted)">40 more matches than 2022. Tournament spans 39 days.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Venues &amp; Host Cities</h3>
+<h4>USA (11 Venues)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">New York/New Jersey</div><div class="stadium">MetLife Stadium ★ FINAL</div><div class="cap">82,500</div></div>
+<div class="venue-item"><div class="city">Dallas</div><div class="stadium">AT&amp;T Stadium</div><div class="cap">80,000</div></div>
+<div class="venue-item"><div class="city">Kansas City</div><div class="stadium">Arrowhead Stadium</div><div class="cap">76,000</div></div>
+<div class="venue-item"><div class="city">Houston</div><div class="stadium">NRG Stadium</div><div class="cap">72,000</div></div>
+<div class="venue-item"><div class="city">Atlanta</div><div class="stadium">Mercedes-Benz Stadium</div><div class="cap">71,000</div></div>
+<div class="venue-item"><div class="city">Los Angeles</div><div class="stadium">SoFi Stadium</div><div class="cap">70,000</div></div>
+<div class="venue-item"><div class="city">Seattle</div><div class="stadium">Lumen Field</div><div class="cap">69,000</div></div>
+<div class="venue-item"><div class="city">Philadelphia</div><div class="stadium">Lincoln Financial Field</div><div class="cap">69,000</div></div>
+<div class="venue-item"><div class="city">San Francisco</div><div class="stadium">Levi's Stadium</div><div class="cap">68,500</div></div>
+<div class="venue-item"><div class="city">Boston</div><div class="stadium">Gillette Stadium</div><div class="cap">65,000</div></div>
+<div class="venue-item"><div class="city">Miami</div><div class="stadium">Hard Rock Stadium</div><div class="cap">65,000</div></div>
+</div>
+<h4>Mexico (3 Venues)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">Mexico City</div><div class="stadium">Estadio Azteca ★ OPENING</div><div class="cap">87,000</div></div>
+<div class="venue-item"><div class="city">Guadalajara</div><div class="stadium">Estadio Akron</div><div class="cap">46,000</div></div>
+<div class="venue-item"><div class="city">Monterrey</div><div class="stadium">Estadio BBVA</div><div class="cap">53,000</div></div>
+</div>
+<h4>Canada (2 Venues)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">Vancouver</div><div class="stadium">BC Place</div><div class="cap">54,000</div></div>
+<div class="venue-item"><div class="city">Toronto</div><div class="stadium">BMO Field</div><div class="cap">30,000</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Key Dates</h3>
+<div class="table-wrap">
+<table>
+<tr><td><strong>June 11, 2026</strong></td><td>Opening match: Mexico vs. South Africa (Estadio Azteca)</td></tr>
+<tr><td><strong>June 11–24</strong></td><td>Group Stage</td></tr>
+<tr><td><strong>June 27–30</strong></td><td>Round of 32</td></tr>
+<tr><td><strong>July 1–4</strong></td><td>Round of 16</td></tr>
+<tr><td><strong>July 7–8</strong></td><td>Quarterfinals</td></tr>
+<tr><td><strong>July 11–12</strong></td><td>Semifinals</td></tr>
+<tr><td><strong>July 18</strong></td><td>Third-Place Match</td></tr>
+<tr><td><strong>July 19, 2026</strong></td><td>FINAL – MetLife Stadium, New Jersey</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- GROUPS -->
+<section id="groups">
+<div class="container">
+<h2>2. <span>Group Stage</span></h2>
+<p style="color:var(--muted);margin-bottom:20px;">Official draw: December 13, 2025. 12 groups of 4 teams.</p>
+
+<div class="groups-grid">
+<div class="group-card"><div class="g-header"><span class="group-badge">Group A</span></div><ul>
+<li>🇲🇽 Mexico <span class="seed">Host</span></li><li>🇿🇦 South Africa</li><li>🇰🇷 South Korea</li><li>🇨🇿 Czech Republic</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group B</span></div><ul>
+<li>🇨🇦 Canada <span class="seed">Host</span></li><li>🇧🇦 Bosnia-Herzeg.</li><li>🇶🇦 Qatar</li><li>🇨🇭 Switzerland</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group C</span></div><ul>
+<li>🇧🇷 Brazil <span class="seed">Pot 1</span></li><li>🇲🇦 Morocco</li><li>🇭🇹 Haiti</li><li>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group D</span></div><ul>
+<li>🇺🇸 USA <span class="seed">Host</span></li><li>🇵🇾 Paraguay</li><li>🇦🇺 Australia</li><li>🇹🇷 Turkey</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group E</span></div><ul>
+<li>🇩🇪 Germany <span class="seed">Pot 1</span></li><li>🇨🇮 Ivory Coast</li><li>🇨🇼 Curaçao</li><li>🇪🇨 Ecuador</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group F</span></div><ul>
+<li>🇳🇱 Netherlands <span class="seed">Pot 1</span></li><li>🇯🇵 Japan</li><li>🇸🇪 Sweden</li><li>🇹🇳 Tunisia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group G</span></div><ul>
+<li>🇧🇪 Belgium <span class="seed">Pot 1</span></li><li>🇪🇬 Egypt</li><li>🇮🇷 Iran</li><li>🇳🇿 New Zealand</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group H</span></div><ul>
+<li>🇪🇸 Spain <span class="seed">Pot 1</span></li><li>🇨🇻 Cape Verde</li><li>🇸🇦 Saudi Arabia</li><li>🇺🇾 Uruguay</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group I</span></div><ul>
+<li>🇫🇷 France <span class="seed">Pot 1</span></li><li>🇸🇳 Senegal</li><li>🇮🇶 Iraq</li><li>🇳🇴 Norway</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group J</span></div><ul>
+<li>🇦🇷 Argentina <span class="seed">Pot 1</span></li><li>🇩🇿 Algeria</li><li>🇦🇹 Austria</li><li>🇯🇴 Jordan</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group K</span></div><ul>
+<li>🇵🇹 Portugal <span class="seed">Pot 1</span></li><li>🇨🇩 DR Congo</li><li>🇺🇿 Uzbekistan</li><li>🇨🇴 Colombia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Group L</span></div><ul>
+<li>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England <span class="seed">Pot 1</span></li><li>🇭🇷 Croatia</li><li>🇬🇭 Ghana</li><li>🇵🇦 Panama</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:20px;">
+<h3>Group Analysis – Selected Groups</h3>
+<h4 style="color:var(--accent)">Group E – Germany</h4>
+<div class="table-wrap"><table>
+<tr><th>Team</th><th>FIFA Rank</th><th>Group Winner</th><th>Advance</th></tr>
+<tr><td>🇩🇪 Germany</td><td>9</td><td>55%</td><td>92%</td></tr>
+<tr><td>🇪🇨 Ecuador</td><td>23</td><td>22%</td><td>65%</td></tr>
+<tr><td>🇨🇮 Ivory Coast</td><td>~40</td><td>18%</td><td>55%</td></tr>
+<tr><td>🇨🇼 Curaçao</td><td>~80</td><td>5%</td><td>12%</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px;">Assessment: Germany has a manageable group. Ecuador and Ivory Coast are serious opponents; Curaçao are clear underdogs.</p>
+
+<h4 style="color:var(--accent)">Group H – Group of Death</h4>
+<div class="table-wrap"><table>
+<tr><th>Team</th><th>FIFA Rank</th><th>Group Winner</th><th>Advance</th></tr>
+<tr><td>🇪🇸 Spain</td><td>1</td><td>42%</td><td>88%</td></tr>
+<tr><td>🇺🇾 Uruguay</td><td>16</td><td>30%</td><td>75%</td></tr>
+<tr><td>🇸🇦 Saudi Arabia</td><td>~55</td><td>18%</td><td>42%</td></tr>
+<tr><td>🇨🇻 Cape Verde</td><td>~60</td><td>10%</td><td>20%</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px;">Spain vs. Uruguay is a classic clash. Saudi Arabia showed in 2022 (win vs. Argentina) they can cause upsets.</p>
+
+<h4 style="color:var(--accent)">Group K – Portugal vs. Colombia</h4>
+<div class="table-wrap"><table>
+<tr><th>Team</th><th>FIFA Rank</th><th>Group Winner</th><th>Advance</th></tr>
+<tr><td>🇵🇹 Portugal</td><td>6</td><td>40%</td><td>85%</td></tr>
+<tr><td>🇨🇴 Colombia</td><td>13</td><td>35%</td><td>80%</td></tr>
+<tr><td>🇨🇩 DR Congo</td><td>~50</td><td>15%</td><td>35%</td></tr>
+<tr><td>🇺🇿 Uzbekistan</td><td>~65</td><td>10%</td><td>22%</td></tr>
+</table></div>
+</div>
+</div>
+</section>
+
+<!-- GERMANY -->
+<section id="germany">
+<div class="container">
+<h2>3. 🇩🇪 <span>Germany Special</span></h2>
+
+<div class="card">
+<h3>Coach: Julian Nagelsmann</h3>
+<p style="font-size:14px;">In charge since September 2023. After the 2022 World Cup disaster and the disappointing Euro exit (quarterfinal vs. Spain, 1-2 aet), he brought fresh energy and a clear game plan. Flexible 4-2-3-1/3-4-2-1, high press, quick transitions.</p>
+</div>
+
+<div class="card">
+<h3>Projected Starting XI</h3>
+<div style="text-align:center;font-family:monospace;font-size:14px;line-height:2.4;padding:16px 0;background:var(--bg2);border-radius:10px;color:var(--accent2);">
+<div style="color:var(--text);font-weight:700;">Havertz</div>
+<div>Musiala — Wirtz</div>
+<div>Kimmich — Andrich</div>
+<div style="font-size:12px;">Raum — Schlotterbeck — Rüdiger — Tah</div>
+<div style="color:var(--muted);">ter Stegen / Baumann</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Key Players</h3>
+<div class="card-grid">
+<div class="card-small"><strong>Jamal Musiala</strong><br><span class="tag tag-gold">Superstar</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">FC Bayern. Creative engine, dribbling wizard. One of the best players in the world.</p></div>
+<div class="card-small"><strong>Florian Wirtz</strong><br><span class="tag tag-gold">Generation Talent</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Bayer Leverkusen / Top Club. Playmaker with world-class potential.</p></div>
+<div class="card-small"><strong>Joshua Kimmich</strong><br><span class="tag tag-blue">Leader</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Versatile, experienced. The tactical heartbeat of the midfield.</p></div>
+<div class="card-small"><strong>Kai Havertz</strong><br><span class="tag tag-green">Striker</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Arsenal. Central forward with goal threat and football intelligence.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Tournament Forecast</h3>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Survive Group Stage</span><strong>92%</strong></div><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Reach Round of 16</span><strong>78%</strong></div><div class="progress"><div class="progress-bar" style="width:78%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Quarterfinals</span><strong>48%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:48%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Semifinals</span><strong>25%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:25%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Final</span><strong>14%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:14%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>🏆 World Champion</span><strong style="color:var(--gold)">8%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:8%"></div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>SWOT Analysis</h3>
+<div class="swot">
+<div class="swot-box swot-s"><h4 style="color:#16a34a">Strengths</h4><ul>
+<li>Musiala &amp; Wirtz – world-class duo</li>
+<li>Tactically flexible under Nagelsmann</li>
+<li>Strong defence (Rüdiger, Schlotterbeck)</li>
+<li>Renewed team spirit since Euro 2024</li>
+</ul></div>
+<div class="swot-box swot-w"><h4 style="color:#dc2626">Weaknesses</h4><ul>
+<li>Goalkeeper situation unclear</li>
+<li>No world-class No. 9</li>
+<li>Tournament psychology (trauma since 2018)</li>
+<li>Squad depth questionable</li>
+</ul></div>
+<div class="swot-box swot-o"><h4 style="color:#1d4ed8">Opportunities</h4><ul>
+<li>Manageable group draw</li>
+<li>Young players reaching peak years</li>
+<li>No home pressure like Euro 2024</li>
+<li>Nagelsmann system maturing</li>
+</ul></div>
+<div class="swot-box swot-t"><h4 style="color:#d97706">Threats</h4><ul>
+<li>Injuries to Musiala/Wirtz</li>
+<li>Climate conditions (heat in USA)</li>
+<li>Long travel distances</li>
+<li>Mental pressure after past failures</li>
+</ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAVORITES -->
+<section id="favorites">
+<div class="container">
+<h2>4. <span>Top 10 Favorites Ranking</span></h2>
+
+<div class="fav-item"><div class="fav-rank r1">1</div><div class="fav-info"><div class="fav-name">🇫🇷 France</div><div style="font-size:12px;color:var(--muted)">Mbappé, Tchouaméni, Saliba | Coach: Deschamps | 2022 Finalist</div></div><div class="fav-pct">16%</div></div>
+<div class="fav-item"><div class="fav-rank r2">2</div><div class="fav-info"><div class="fav-name">🇪🇸 Spain</div><div style="font-size:12px;color:var(--muted)">Yamal, Pedri, Rodri | Coach: de la Fuente | Euro 2024 Champion</div></div><div class="fav-pct">14%</div></div>
+<div class="fav-item"><div class="fav-rank r3">3</div><div class="fav-info"><div class="fav-name">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</div><div style="font-size:12px;color:var(--muted)">Bellingham, Saka, Foden | Coach: Tuchel | Euro 2024 Finalist</div></div><div class="fav-pct">13%</div></div>
+<div class="fav-item"><div class="fav-rank">4</div><div class="fav-info"><div class="fav-name">🇦🇷 Argentina</div><div style="font-size:12px;color:var(--muted)">Messi (38), Álvarez, Enzo Fernández | Coach: Scaloni | Defending Champion</div></div><div class="fav-pct">12%</div></div>
+<div class="fav-item"><div class="fav-rank">5</div><div class="fav-info"><div class="fav-name">🇧🇷 Brazil</div><div style="font-size:12px;color:var(--muted)">Vinícius Jr., Endrick, Rodrygo | Coach: Dorival Jr. | 5× World Champions</div></div><div class="fav-pct">10%</div></div>
+<div class="fav-item"><div class="fav-rank">6</div><div class="fav-info"><div class="fav-name">🇩🇪 Germany</div><div style="font-size:12px;color:var(--muted)">Musiala, Wirtz, Kimmich | Coach: Nagelsmann | 4× World Champions</div></div><div class="fav-pct">8%</div></div>
+<div class="fav-item"><div class="fav-rank">7</div><div class="fav-info"><div class="fav-name">🇵🇹 Portugal</div><div style="font-size:12px;color:var(--muted)">B. Fernandes, B. Silva, Leão | Coach: Martinez | Strong squad</div></div><div class="fav-pct">7%</div></div>
+<div class="fav-item"><div class="fav-rank">8</div><div class="fav-info"><div class="fav-name">🇳🇱 Netherlands</div><div style="font-size:12px;color:var(--muted)">Gakpo, de Jong, van Dijk | Coach: Koeman | Solid tournament side</div></div><div class="fav-pct">5%</div></div>
+<div class="fav-item"><div class="fav-rank">9</div><div class="fav-info"><div class="fav-name">🇧🇪 Belgium</div><div style="font-size:12px;color:var(--muted)">De Bruyne, Doku, Trossard | Coach: Tedesco | Last chance?</div></div><div class="fav-pct">3%</div></div>
+<div class="fav-item"><div class="fav-rank">10</div><div class="fav-info"><div class="fav-name">🇨🇴 Colombia</div><div style="font-size:12px;color:var(--muted)">L. Díaz, J. Arias | Coach: Lorenzo | Dark Horse</div></div><div class="fav-pct">3%</div></div>
+
+<div class="card" style="margin-top:30px;">
+<h3>Power Ranking – Visualization</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">France</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--gradient1)">94</div></div></div>
+<div class="bar-row"><div class="bar-label">Spain</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--gradient1)">92</div></div></div>
+<div class="bar-row"><div class="bar-label">England</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gradient1)">90</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--gradient2)">89</div></div></div>
+<div class="bar-row"><div class="bar-label">Brazil</div><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--gradient2)">87</div></div></div>
+<div class="bar-row"><div class="bar-label">Germany</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--gradient2)">85</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--gradient3)">84</div></div></div>
+<div class="bar-row"><div class="bar-label">Netherlands</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gradient3)">80</div></div></div>
+<div class="bar-row"><div class="bar-label">Belgium</div><div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--gradient3)">76</div></div></div>
+<div class="bar-row"><div class="bar-label">Colombia</div><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--gradient3)">74</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Detailed Ratings (Scale 1–10)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Team</th><th>Off.</th><th>Def.</th><th>Squad</th><th>Coach</th><th>Exp.</th><th>∑</th></tr>
+<tr><td>🇫🇷 France</td><td>10</td><td>9</td><td>10</td><td>8</td><td>10</td><td><strong>9.4</strong></td></tr>
+<tr><td>🇪🇸 Spain</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td><strong>9.2</strong></td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</td><td>9</td><td>8</td><td>10</td><td>9</td><td>8</td><td><strong>9.0</strong></td></tr>
+<tr><td>🇦🇷 Argentina</td><td>9</td><td>8</td><td>9</td><td>9</td><td>10</td><td><strong>8.9</strong></td></tr>
+<tr><td>🇧🇷 Brazil</td><td>10</td><td>7</td><td>9</td><td>7</td><td>9</td><td><strong>8.7</strong></td></tr>
+<tr><td>🇩🇪 Germany</td><td>9</td><td>8</td><td>8</td><td>9</td><td>8</td><td><strong>8.5</strong></td></tr>
+<tr><td>🇵🇹 Portugal</td><td>9</td><td>8</td><td>9</td><td>8</td><td>7</td><td><strong>8.4</strong></td></tr>
+<tr><td>🇳🇱 Netherlands</td><td>8</td><td>8</td><td>8</td><td>7</td><td>8</td><td><strong>8.0</strong></td></tr>
+<tr><td>🇧🇪 Belgium</td><td>8</td><td>7</td><td>7</td><td>7</td><td>8</td><td><strong>7.6</strong></td></tr>
+<tr><td>🇨🇴 Colombia</td><td>8</td><td>7</td><td>7</td><td>7</td><td>7</td><td><strong>7.4</strong></td></tr>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BETTING -->
+<section id="betting">
+<div class="container">
+<h2>5. <span>Betting Market Analysis</span></h2>
+<p style="color:var(--danger);font-size:12px;margin-bottom:20px;">⚠️ No betting encouragement. Data-based analysis for informational purposes only.</p>
+
+<div class="card">
+<h3>World Cup Winner Odds – Overview</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Team</th><th>Avg. Odds</th><th>Implied Probability</th></tr>
+<tr><td>🇫🇷 France</td><td>6.00</td><td>16.7%</td></tr>
+<tr><td>🇪🇸 Spain</td><td>7.00</td><td>14.3%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</td><td>7.00</td><td>14.3%</td></tr>
+<tr><td>🇦🇷 Argentina</td><td>8.00</td><td>12.5%</td></tr>
+<tr><td>🇧🇷 Brazil</td><td>9.00</td><td>11.1%</td></tr>
+<tr><td>🇩🇪 Germany</td><td>11.00</td><td>9.1%</td></tr>
+<tr><td>🇵🇹 Portugal</td><td>13.00</td><td>7.7%</td></tr>
+<tr><td>🇳🇱 Netherlands</td><td>17.00</td><td>5.9%</td></tr>
+<tr><td>🇧🇪 Belgium</td><td>26.00</td><td>3.8%</td></tr>
+<tr><td>🇨🇴 Colombia</td><td>40.00</td><td>2.5%</td></tr>
+<tr><td>🇺🇸 USA</td><td>50.00</td><td>2.0%</td></tr>
+</table>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-top:10px;">Implied probability = 1/odds. Sum &gt;100% due to bookmaker margin (~15–20%).</p>
+</div>
+
+<div class="card">
+<h3>Potential Value Bets</h3>
+<div class="card-grid">
+<div class="card-small"><span class="tag tag-gold">Value Bet</span>
+<strong style="display:block;margin-top:8px;">🇩🇪 Germany @ 11.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Manageable group, Musiala/Wirtz at peak, Nagelsmann factor. Real chance likely higher than the odds imply.</p></div>
+<div class="card-small"><span class="tag tag-gold">Dark Horse</span>
+<strong style="display:block;margin-top:8px;">🇨🇴 Colombia @ 40.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Copa América 2024 finalist, Luis Díaz in top form, strong team chemistry.</p></div>
+<div class="card-small"><span class="tag tag-blue">Surprise</span>
+<strong style="display:block;margin-top:8px;">🇯🇵 Japan @ 80.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Strong players in Europe's top leagues. Discipline + tactics. Tough Group F but real potential.</p></div>
+<div class="card-small"><span class="tag tag-green">Top Scorer</span>
+<strong style="display:block;margin-top:8px;">Kylian Mbappé – Golden Boot</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">France's central figure. 8 goals in 2022 already. At absolute peak with Real Madrid.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KNOCKOUT -->
+<section id="knockout">
+<div class="container">
+<h2>6. <span>Knockout Stage Forecast</span></h2>
+
+<div class="card">
+<h3>Most Likely Quarterfinals</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Matchup</th><th>Favorite</th><th>Prob.</th></tr>
+<tr><td>🇫🇷 France vs. 🇳🇱 Netherlands</td><td>France</td><td>65%</td></tr>
+<tr><td>🇪🇸 Spain vs. 🇧🇷 Brazil</td><td>Spain</td><td>55%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England vs. 🇵🇹 Portugal</td><td>England</td><td>52%</td></tr>
+<tr><td>🇦🇷 Argentina vs. 🇩🇪 Germany</td><td>Argentina</td><td>55%</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h3>Most Likely Semifinals</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Matchup</th><th>Favorite</th><th>Prob.</th></tr>
+<tr><td>🇫🇷 France vs. 🇪🇸 Spain</td><td>France</td><td>52%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England vs. 🇦🇷 Argentina</td><td>England</td><td>50%</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--gold);">
+<h3 style="color:var(--gold);">★ Most Likely Final</h3>
+<div style="text-align:center;padding:24px 0;">
+<div style="font-size:clamp(1.2rem,5vw,1.8rem);font-weight:800;color:var(--text);">🇫🇷 France vs. England 🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+<p style="color:var(--muted);margin-top:8px;font-size:13px;">MetLife Stadium, New Jersey – July 19, 2026</p>
+<p style="margin-top:12px;font-size:14px;">Prediction: <strong style="color:var(--gold)">France</strong> – 3rd star for Les Bleus (52:48)</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Key Duels in the Knockout Stage</h3>
+<ul style="list-style:none;font-size:14px;">
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Mbappé vs. Saka</strong> – The pace duel of a generation</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Musiala vs. Pedri</strong> – Creative midfield battle</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Vinícius Jr. vs. Rodri</strong> – Dribbling vs. Tactics</li>
+<li style="padding:8px 0;">⚔️ <strong>Bellingham vs. Tchouaméni</strong> – Box-to-box giants</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+<div class="container">
+<h2>7. <span>Statistics &amp; Visualizations</span></h2>
+
+<div class="card">
+<h3>Title Probabilities</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">France</div><div class="bar-track"><div class="bar-fill" style="width:16%;background:linear-gradient(90deg,#002395,#ED2939)">16%</div></div></div>
+<div class="bar-row"><div class="bar-label">Spain</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:linear-gradient(90deg,#c60b1e,#ffc400)">14%</div></div></div>
+<div class="bar-row"><div class="bar-label">England</div><div class="bar-track"><div class="bar-fill" style="width:13%;background:#1d4ed8">13%</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:linear-gradient(90deg,#74acdf,#4a90d9)">12%</div></div></div>
+<div class="bar-row"><div class="bar-label">Brazil</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#009c3b,#009c3b)">10%</div></div></div>
+<div class="bar-row"><div class="bar-label">Germany</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:linear-gradient(90deg,#444,#dd0000)">8%</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:linear-gradient(90deg,#006600,#ff0000)">7%</div></div></div>
+<div class="bar-row"><div class="bar-label">Rest</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--muted)">20%</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Historical World Cup Titles</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">🇧🇷 Brazil</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:100%">5 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🇩🇪 Germany</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:80%">4 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🇮🇹 Italy</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:80%">4 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🇦🇷 Argentina</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:60%">3 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🇫🇷 France</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:40%">2 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🇺🇾 Uruguay</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:40%">2 titles</div></div></div>
+<div class="bar-row"><div class="bar-label">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:20%">1 title</div></div></div>
+<div class="bar-row"><div class="bar-label">🇪🇸 Spain</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:20%">1 title</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Estimated Squad Values (Top 8)</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">England</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--gradient1)">~€1.5bn</div></div></div>
+<div class="bar-row"><div class="bar-label">France</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gradient1)">~€1.4bn</div></div></div>
+<div class="bar-row"><div class="bar-label">Brazil</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--gradient2)">~€1.3bn</div></div></div>
+<div class="bar-row"><div class="bar-label">Spain</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--gradient2)">~€1.25bn</div></div></div>
+<div class="bar-row"><div class="bar-label">Germany</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--gradient2)">~€1.1bn</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--gradient3)">~€1.0bn</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--gradient3)">~€950m</div></div></div>
+<div class="bar-row"><div class="bar-label">Netherlands</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--gradient3)">~€800m</div></div></div>
+</div>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">2.7</div><div class="kpi-label">Avg. goals/match (WC 2022)</div></div>
+<div class="kpi"><div class="value">27.3</div><div class="kpi-label">Avg. squad age</div></div>
+<div class="kpi"><div class="value">€200m</div><div class="kpi-label">Mbappé market value</div></div>
+<div class="kpi"><div class="value">5</div><div class="kpi-label">WC debutants</div></div>
+</div>
+</div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+<div class="container">
+<h2>8. <span>Executive Summary</span></h2>
+<span class="exec-badge">Premium Intelligence Report</span>
+
+<div class="card" style="border-color:var(--gold);">
+<h3 style="color:var(--gold);">★ Who Will Be World Champion?</h3>
+<div class="table-wrap">
+<table>
+<tr><th>#</th><th>Team</th><th>Title Chance</th><th>Reason</th></tr>
+<tr><td>1</td><td>🇫🇷 France</td><td><strong>16%</strong></td><td>Squad depth, Mbappé, experience</td></tr>
+<tr><td>2</td><td>🇪🇸 Spain</td><td><strong>14%</strong></td><td>Youngest top squad, Euro champion</td></tr>
+<tr><td>3</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</td><td><strong>13%</strong></td><td>Golden generation at peak</td></tr>
+<tr><td>4</td><td>🇦🇷 Argentina</td><td><strong>12%</strong></td><td>Winning mentality, Messi farewell</td></tr>
+<tr><td>5</td><td>🇧🇷 Brazil</td><td><strong>10%</strong></td><td>Talent, Vinícius Jr., hunger for title</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card-grid">
+<div class="card-small">
+<h4 style="color:var(--accent)">Germany's Chances</h4>
+<p style="font-size:14px;"><strong>Realistic target: Semifinals.</strong> Musiala and Wirtz form one of the best attacking duos in the world. Nagelsmann has a clear vision. Group is manageable. Title chance at 8% — a realistic dark horse.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Surprise Team</h4>
+<p style="font-size:14px;"><strong>🇨🇴 Colombia.</strong> Copa América 2024 finalist, strong team chemistry, Luis Díaz and Jhon Arias in top form. Can go far in the new format (more chances for underdogs).</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Best Bet by Data</h4>
+<p style="font-size:14px;"><strong>Germany World Champion @ 11.00.</strong> Implied probability 9.1%, real estimate ~8–10%. Slight value + emotional factor of Musiala/Wirtz's first major WC.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Biggest Risk for Favorites</h4>
+<p style="font-size:14px;"><strong>Load &amp; Logistics.</strong> 8 games to the title, enormous travel distances, summer heat in US venues, short recovery times. Deep squads will be decisive.</p>
+</div>
+</div>
+
+<div class="card" style="text-align:center;padding:30px;">
+<p style="font-size:18px;font-weight:700;color:var(--accent);">Prediction: France lifts the 3rd star</p>
+<p style="color:var(--muted);margin-top:8px;">Kylian Mbappé becomes the best player of the tournament. Deschamps retires after the title.</p>
+<div style="margin-top:20px;">
+<span class="tag tag-gold">Champions: France</span>
+<span class="tag tag-blue">Runner-up: England</span>
+<span class="tag tag-green">Surprise: Colombia (SF)</span>
+<span class="tag tag-red">Disappointment: Belgium (Group Stage)</span>
+</div>
+</div>
+
+<div class="courtesy">
+<p>Courtesy of</p>
+<p><strong>Dr. Jawa</strong></p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p><strong>FIFA World Cup 2026 – Premium Analysis</strong></p>
+<p style="margin-top:5px;">Published: May 2026 | Data-based | No betting encouragement</p>
+<p style="margin-top:5px;">Odds and probabilities are estimates based on available data and models.</p>
+<p style="margin-top:12px;font-size:13px;color:var(--accent2);font-weight:600;">Courtesy of Dr. Jawa</p>
+</div>
+</footer>
+
+</body>
+</html>

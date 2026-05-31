@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Piala Dunia FIFA 2026 - Analisis Premium</title>
+<style>
+/* =============================================
+   LIGHT THEME – MOBILE FIRST
+   ============================================= */
+:root {
+  --bg:       #f4f6fb;
+  --bg2:      #eef1f8;
+  --card:     #ffffff;
+  --card2:    #f0f3fa;
+  --accent:   #1a56db;
+  --accent2:  #7c3aed;
+  --gold:     #d97706;
+  --silver:   #6b7280;
+  --bronze:   #b45309;
+  --text:     #111827;
+  --text2:    #374151;
+  --muted:    #6b7280;
+  --danger:   #dc2626;
+  --success:  #16a34a;
+  --border:   #dde3f0;
+  --shadow:   0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-md:0 2px 8px rgba(0,0,0,0.09), 0 8px 24px rgba(0,0,0,0.06);
+  --gradient1: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+  --gradient2: linear-gradient(135deg, #0891b2 0%, #1a56db 100%);
+  --gradient3: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  --hero-bg:  linear-gradient(145deg, #1e40af 0%, #5b21b6 60%, #831843 100%);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-text-size-adjust: 100%; overflow-x: hidden; min-height: 100vh;
+}
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+}
+nav .container {
+  display: flex; align-items: center; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding: 0 16px; height: 52px;
+}
+nav .container::-webkit-scrollbar { display: none; }
+nav .logo {
+  font-weight: 800; font-size: 15px; margin-right: 18px;
+  white-space: nowrap; flex-shrink: 0;
+  background: var(--gradient1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 12.5px;
+  font-weight: 500; white-space: nowrap; padding: 6px 10px;
+  border-radius: 8px; transition: background .15s, color .15s; flex-shrink: 0;
+}
+nav a:hover { background: var(--bg2); color: var(--accent); }
+.hero {
+  background: var(--hero-bg); padding: 48px 16px 40px;
+  text-align: center; color: #fff; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 900; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 8px; text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.hero .subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.82); margin-bottom: 28px; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 8px; max-width: 480px; margin: 0 auto;
+}
+.hero-meta .item {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px; padding: 10px 6px; text-align: center;
+}
+.hero-meta .num { font-size: 1.4rem; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.hero-meta .label { font-size: 9px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; display: block; }
+section { padding: 36px 0; }
+section:nth-child(even) { background: var(--bg); }
+section:nth-child(odd) { background: var(--bg2); }
+h2 {
+  font-size: 1.25rem; font-weight: 800; color: var(--text);
+  margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+h2 span { color: var(--accent); }
+h2::before { content: ''; display: block; width: 4px; height: 22px; background: var(--gradient1); border-radius: 2px; flex-shrink: 0; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--accent2); margin: 18px 0 10px; }
+h4 { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 14px 0 7px; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+.card-small { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+.kpi {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow);
+}
+.kpi .value { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.kpi .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 5px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 340px; }
+th {
+  background: var(--bg2); color: var(--muted); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700;
+  padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(26,86,219,0.03); }
+.progress { background: var(--bg2); border-radius: 99px; height: 8px; overflow: hidden; margin: 4px 0; }
+.progress-bar { height: 100%; border-radius: 99px; background: var(--gradient2); }
+.progress-accent { background: var(--gradient1); }
+.progress-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700; margin: 2px; }
+.tag-green { background: #dcfce7; color: #16a34a; }
+.tag-blue  { background: #dbeafe; color: #1d4ed8; }
+.tag-red   { background: #fee2e2; color: #dc2626; }
+.tag-gold  { background: #fef3c7; color: #d97706; }
+.groups-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.group-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+}
+.group-card .g-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.group-badge {
+  background: var(--gradient1); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 99px;
+}
+.group-card ul { list-style: none; }
+.group-card li {
+  padding: 7px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px; display: flex; align-items: center; gap: 8px; color: var(--text2);
+}
+.group-card li:last-child { border-bottom: none; }
+.seed { font-size: 9.5px; color: var(--muted); margin-left: auto; background: var(--bg2); padding: 2px 7px; border-radius: 99px; }
+.fav-item {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 8px; box-shadow: var(--shadow);
+}
+.fav-rank { font-size: 1.3rem; font-weight: 900; min-width: 32px; text-align: center; }
+.fav-rank.r1 { color: var(--gold); }
+.fav-rank.r2 { color: var(--silver); }
+.fav-rank.r3 { color: var(--bronze); }
+.fav-info { flex: 1; min-width: 0; }
+.fav-name { font-weight: 700; font-size: 0.95rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.fav-pct { font-size: 1.25rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.swot-box { padding: 14px; border-radius: 10px; }
+.swot-s { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.swot-w { background: #fff1f2; border: 1px solid #fecdd3; }
+.swot-o { background: #eff6ff; border: 1px solid #bfdbfe; }
+.swot-t { background: #fffbeb; border: 1px solid #fde68a; }
+.swot-box h4 { margin: 0 0 7px; font-size: 11px; }
+.swot-box ul { list-style: none; font-size: 12.5px; color: var(--text2); }
+.swot-box li { padding: 2px 0; }
+.swot-box li::before { content: "→ "; color: var(--muted); }
+.bar-chart { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-label { width: 80px; font-size: 12px; text-align: right; color: var(--text2); flex-shrink: 0; }
+.bar-track { flex: 1; height: 22px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 7px; font-size: 10.5px; font-weight: 700; color: #fff; }
+.venue-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.venue-item { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; display: flex; align-items: center; gap: 10px; }
+.venue-item .city { font-weight: 700; color: var(--text); font-size: 13px; }
+.venue-item .stadium { color: var(--muted); font-size: 11.5px; }
+.venue-item .cap { color: var(--accent); font-size: 11.5px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 11.5px; background: var(--card); }
+.exec-badge { display: inline-block; background: var(--gradient1); color: #fff; padding: 4px 14px; border-radius: 99px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.courtesy {
+  margin-top: 28px; padding: 20px 0 4px;
+  border-top: 1px solid var(--border); text-align: center;
+}
+.courtesy p { font-size: 13px; color: var(--muted); }
+.courtesy strong { color: var(--accent2); font-size: 15px; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.card, .group-card, .fav-item, .kpi { animation: fadeUp .4s ease both; }
+@media (min-width: 520px) {
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .groups-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .venue-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 820px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 72px 24px 56px; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-meta { grid-template-columns: repeat(5, 1fr); max-width: 560px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 1.55rem; margin-bottom: 24px; }
+  .card { padding: 24px; margin-bottom: 20px; }
+  .card-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .groups-grid { grid-template-columns: repeat(3, 1fr); }
+  .venue-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-label { width: 110px; font-size: 13px; }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<span class="logo">⚽ PD 2026</span>
+<a href="#overview">Ikhtisar</a>
+<a href="#groups">Grup</a>
+<a href="#germany">Jerman</a>
+<a href="#favorites">Favorit</a>
+<a href="#betting">Taruhan</a>
+<a href="#knockout">Gugur</a>
+<a href="#stats">Statistik</a>
+<a href="#summary">Ringkasan</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="container">
+<h1>Piala Dunia FIFA 2026</h1>
+<p class="subtitle">AS • Meksiko • Kanada | 11 Juni – 19 Juli 2026</p>
+<div class="hero-meta">
+<div class="item"><span class="num">48</span><span class="label">Tim</span></div>
+<div class="item"><span class="num">104</span><span class="label">Pertandingan</span></div>
+<div class="item"><span class="num">16</span><span class="label">Stadion</span></div>
+<div class="item"><span class="num">12</span><span class="label">Grup</span></div>
+<div class="item"><span class="num">39</span><span class="label">Hari</span></div>
+</div>
+</div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+<div class="container">
+<h2>1. <span>Ikhtisar Turnamen</span></h2>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">Ke-23</div><div class="kpi-label">Edisi Piala Dunia</div></div>
+<div class="kpi"><div class="value">3</div><div class="kpi-label">Negara Tuan Rumah</div></div>
+<div class="kpi"><div class="value">48</div><div class="kpi-label">Tim (pertama kali)</div></div>
+<div class="kpi"><div class="value">8</div><div class="kpi-label">Pertandingan Menuju Gelar</div></div>
+</div>
+
+<div class="card">
+<h3>Format Turnamen</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Fase</th><th>Format</th><th>Tim</th><th>Pertandingan</th></tr>
+<tr><td>Fase Grup</td><td>12 grup berisi 4 tim</td><td>48</td><td>72</td></tr>
+<tr><td>Babak 32 Besar</td><td>Sistem gugur (baru!)</td><td>32</td><td>16</td></tr>
+<tr><td>Babak 16 Besar</td><td>Sistem gugur</td><td>16</td><td>8</td></tr>
+<tr><td>Perempat Final</td><td>Sistem gugur</td><td>8</td><td>4</td></tr>
+<tr><td>Semi Final</td><td>Sistem gugur</td><td>4</td><td>2</td></tr>
+<tr><td>Final</td><td>Pertandingan puncak</td><td>2</td><td>2</td></tr>
+</table>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:10px;">Kualifikasi: 2 teratas tiap grup + 8 tim terbaik peringkat 3 → Babak 32 Besar</p>
+</div>
+
+<div class="card">
+<h3>Inovasi Dibanding Piala Dunia Sebelumnya</h3>
+<div class="card-grid">
+<div class="card-small">
+<strong>48 Tim, Bukan 32</strong>
+<p style="font-size:13px;color:var(--muted)">Pertama kali dalam sejarah Piala Dunia. Lebih banyak negara, lebih banyak keberagaman.</p>
+</div>
+<div class="card-small">
+<strong>3 Negara Tuan Rumah</strong>
+<p style="font-size:13px;color:var(--muted)">Piala Dunia tri-host pertama: AS, Meksiko, Kanada. Meksiko menjadi tuan rumah untuk ke-3 kalinya.</p>
+</div>
+<div class="card-small">
+<strong>Babak 32 Besar</strong>
+<p style="font-size:13px;color:var(--muted)">Babak gugur baru antara fase grup dan babak 16 besar.</p>
+</div>
+<div class="card-small">
+<strong>104 Pertandingan</strong>
+<p style="font-size:13px;color:var(--muted)">40 pertandingan lebih banyak dari 2022. Turnamen berlangsung 39 hari.</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Stadion &amp; Kota Tuan Rumah</h3>
+<h4>Amerika Serikat (11 Stadion)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">New York/New Jersey</div><div class="stadium">MetLife Stadium ★ FINAL</div><div class="cap">82.500</div></div>
+<div class="venue-item"><div class="city">Dallas</div><div class="stadium">AT&amp;T Stadium</div><div class="cap">80.000</div></div>
+<div class="venue-item"><div class="city">Kansas City</div><div class="stadium">Arrowhead Stadium</div><div class="cap">76.000</div></div>
+<div class="venue-item"><div class="city">Houston</div><div class="stadium">NRG Stadium</div><div class="cap">72.000</div></div>
+<div class="venue-item"><div class="city">Atlanta</div><div class="stadium">Mercedes-Benz Stadium</div><div class="cap">71.000</div></div>
+<div class="venue-item"><div class="city">Los Angeles</div><div class="stadium">SoFi Stadium</div><div class="cap">70.000</div></div>
+<div class="venue-item"><div class="city">Seattle</div><div class="stadium">Lumen Field</div><div class="cap">69.000</div></div>
+<div class="venue-item"><div class="city">Philadelphia</div><div class="stadium">Lincoln Financial Field</div><div class="cap">69.000</div></div>
+<div class="venue-item"><div class="city">San Francisco</div><div class="stadium">Levi's Stadium</div><div class="cap">68.500</div></div>
+<div class="venue-item"><div class="city">Boston</div><div class="stadium">Gillette Stadium</div><div class="cap">65.000</div></div>
+<div class="venue-item"><div class="city">Miami</div><div class="stadium">Hard Rock Stadium</div><div class="cap">65.000</div></div>
+</div>
+<h4>Meksiko (3 Stadion)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">Meksiko City</div><div class="stadium">Estadio Azteca ★ PEMBUKAAN</div><div class="cap">87.000</div></div>
+<div class="venue-item"><div class="city">Guadalajara</div><div class="stadium">Estadio Akron</div><div class="cap">46.000</div></div>
+<div class="venue-item"><div class="city">Monterrey</div><div class="stadium">Estadio BBVA</div><div class="cap">53.000</div></div>
+</div>
+<h4>Kanada (2 Stadion)</h4>
+<div class="venue-grid">
+<div class="venue-item"><div class="city">Vancouver</div><div class="stadium">BC Place</div><div class="cap">54.000</div></div>
+<div class="venue-item"><div class="city">Toronto</div><div class="stadium">BMO Field</div><div class="cap">30.000</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Jadwal Penting</h3>
+<div class="table-wrap">
+<table>
+<tr><td><strong>11 Juni 2026</strong></td><td>Pertandingan pembuka: Meksiko vs. Afrika Selatan (Estadio Azteca)</td></tr>
+<tr><td><strong>11–24 Juni</strong></td><td>Fase Grup</td></tr>
+<tr><td><strong>27–30 Juni</strong></td><td>Babak 32 Besar</td></tr>
+<tr><td><strong>1–4 Juli</strong></td><td>Babak 16 Besar</td></tr>
+<tr><td><strong>7–8 Juli</strong></td><td>Perempat Final</td></tr>
+<tr><td><strong>11–12 Juli</strong></td><td>Semi Final</td></tr>
+<tr><td><strong>18 Juli</strong></td><td>Perebutan Juara Ketiga</td></tr>
+<tr><td><strong>19 Juli 2026</strong></td><td>FINAL – MetLife Stadium, New Jersey</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- GROUPS -->
+<section id="groups">
+<div class="container">
+<h2>2. <span>Fase Grup</span></h2>
+<p style="color:var(--muted);margin-bottom:20px;">Undian resmi: 13 Desember 2025. 12 grup berisi 4 tim.</p>
+
+<div class="groups-grid">
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup A</span></div><ul>
+<li>🇲🇽 Meksiko <span class="seed">Tuan Rumah</span></li><li>🇿🇦 Afrika Selatan</li><li>🇰🇷 Korea Selatan</li><li>🇨🇿 Ceko</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup B</span></div><ul>
+<li>🇨🇦 Kanada <span class="seed">Tuan Rumah</span></li><li>🇧🇦 Bosnia-Herzeg.</li><li>🇶🇦 Qatar</li><li>🇨🇭 Swiss</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup C</span></div><ul>
+<li>🇧🇷 Brasil <span class="seed">Pot 1</span></li><li>🇲🇦 Maroko</li><li>🇭🇹 Haiti</li><li>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Skotlandia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup D</span></div><ul>
+<li>🇺🇸 AS <span class="seed">Tuan Rumah</span></li><li>🇵🇾 Paraguay</li><li>🇦🇺 Australia</li><li>🇹🇷 Turki</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup E</span></div><ul>
+<li>🇩🇪 Jerman <span class="seed">Pot 1</span></li><li>🇨🇮 Pantai Gading</li><li>🇨🇼 Curaçao</li><li>🇪🇨 Ekuador</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup F</span></div><ul>
+<li>🇳🇱 Belanda <span class="seed">Pot 1</span></li><li>🇯🇵 Jepang</li><li>🇸🇪 Swedia</li><li>🇹🇳 Tunisia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup G</span></div><ul>
+<li>🇧🇪 Belgia <span class="seed">Pot 1</span></li><li>🇪🇬 Mesir</li><li>🇮🇷 Iran</li><li>🇳🇿 Selandia Baru</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup H</span></div><ul>
+<li>🇪🇸 Spanyol <span class="seed">Pot 1</span></li><li>🇨🇻 Tanjung Verde</li><li>🇸🇦 Arab Saudi</li><li>🇺🇾 Uruguay</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup I</span></div><ul>
+<li>🇫🇷 Prancis <span class="seed">Pot 1</span></li><li>🇸🇳 Senegal</li><li>🇮🇶 Irak</li><li>🇳🇴 Norwegia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup J</span></div><ul>
+<li>🇦🇷 Argentina <span class="seed">Pot 1</span></li><li>🇩🇿 Aljazair</li><li>🇦🇹 Austria</li><li>🇯🇴 Yordania</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup K</span></div><ul>
+<li>🇵🇹 Portugal <span class="seed">Pot 1</span></li><li>🇨🇩 Kongo DR</li><li>🇺🇿 Uzbekistan</li><li>🇨🇴 Kolombia</li></ul></div>
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup L</span></div><ul>
+<li>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris <span class="seed">Pot 1</span></li><li>🇭🇷 Kroasia</li><li>🇬🇭 Ghana</li><li>🇵🇦 Panama</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:20px;">
+<h3>Analisis Grup – Pilihan Grup</h3>
+<h4 style="color:var(--accent)">Grup E – Jerman</h4>
+<div class="table-wrap"><table>
+<tr><th>Tim</th><th>Peringkat FIFA</th><th>Juara Grup</th><th>Lolos</th></tr>
+<tr><td>🇩🇪 Jerman</td><td>9</td><td>55%</td><td>92%</td></tr>
+<tr><td>🇪🇨 Ekuador</td><td>23</td><td>22%</td><td>65%</td></tr>
+<tr><td>🇨🇮 Pantai Gading</td><td>~40</td><td>18%</td><td>55%</td></tr>
+<tr><td>🇨🇼 Curaçao</td><td>~80</td><td>5%</td><td>12%</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px;">Penilaian: Jerman mendapatkan grup yang terjangkau. Ekuador dan Pantai Gading adalah lawan serius; Curaçao jelas sebagai underdog.</p>
+
+<h4 style="color:var(--accent)">Grup H – Grup Neraka</h4>
+<div class="table-wrap"><table>
+<tr><th>Tim</th><th>Peringkat FIFA</th><th>Juara Grup</th><th>Lolos</th></tr>
+<tr><td>🇪🇸 Spanyol</td><td>1</td><td>42%</td><td>88%</td></tr>
+<tr><td>🇺🇾 Uruguay</td><td>16</td><td>30%</td><td>75%</td></tr>
+<tr><td>🇸🇦 Arab Saudi</td><td>~55</td><td>18%</td><td>42%</td></tr>
+<tr><td>🇨🇻 Tanjung Verde</td><td>~60</td><td>10%</td><td>20%</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px;">Spanyol vs. Uruguay adalah duel klasik. Arab Saudi membuktikan diri mampu kejutan di 2022 (menang vs. Argentina).</p>
+
+<h4 style="color:var(--accent)">Grup K – Portugal vs. Kolombia</h4>
+<div class="table-wrap"><table>
+<tr><th>Tim</th><th>Peringkat FIFA</th><th>Juara Grup</th><th>Lolos</th></tr>
+<tr><td>🇵🇹 Portugal</td><td>6</td><td>40%</td><td>85%</td></tr>
+<tr><td>🇨🇴 Kolombia</td><td>13</td><td>35%</td><td>80%</td></tr>
+<tr><td>🇨🇩 Kongo DR</td><td>~50</td><td>15%</td><td>35%</td></tr>
+<tr><td>🇺🇿 Uzbekistan</td><td>~65</td><td>10%</td><td>22%</td></tr>
+</table></div>
+</div>
+</div>
+</section>
+
+<!-- GERMANY -->
+<section id="germany">
+<div class="container">
+<h2>3. 🇩🇪 <span>Edisi Khusus: Jerman</span></h2>
+
+<div class="card">
+<h3>Pelatih: Julian Nagelsmann</h3>
+<p style="font-size:14px;">Menjabat sejak September 2023. Setelah bencana Piala Dunia 2022 dan kegagalan Euro (perempat final vs. Spanyol, 1-2 perpanjangan waktu), ia membawa energi baru dan rencana permainan yang jelas. Fleksibel dengan formasi 4-2-3-1/3-4-2-1, pressing tinggi, transisi cepat.</p>
+</div>
+
+<div class="card">
+<h3>Perkiraan Starting XI</h3>
+<div style="text-align:center;font-family:monospace;font-size:14px;line-height:2.4;padding:16px 0;background:var(--bg2);border-radius:10px;color:var(--accent2);">
+<div style="color:var(--text);font-weight:700;">Havertz</div>
+<div>Musiala — Wirtz</div>
+<div>Kimmich — Andrich</div>
+<div style="font-size:12px;">Raum — Schlotterbeck — Rüdiger — Tah</div>
+<div style="color:var(--muted);">ter Stegen / Baumann</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Pemain Kunci</h3>
+<div class="card-grid">
+<div class="card-small"><strong>Jamal Musiala</strong><br><span class="tag tag-gold">Superstar</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">FC Bayern. Mesin kreatif, ahli dribel. Salah satu pemain terbaik di dunia.</p></div>
+<div class="card-small"><strong>Florian Wirtz</strong><br><span class="tag tag-gold">Bakat Generasi</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Bayer Leverkusen / Klub Top. Playmaker dengan potensi kelas dunia.</p></div>
+<div class="card-small"><strong>Joshua Kimmich</strong><br><span class="tag tag-blue">Pemimpin</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Serba bisa dan berpengalaman. Pengatur tempo di lini tengah.</p></div>
+<div class="card-small"><strong>Kai Havertz</strong><br><span class="tag tag-green">Penyerang</span>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Arsenal. Striker sentral dengan ancaman gol dan kecerdasan taktis.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Prakiraan Turnamen</h3>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Lolos Fase Grup</span><strong>92%</strong></div><div class="progress"><div class="progress-bar" style="width:92%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Mencapai Babak 16 Besar</span><strong>78%</strong></div><div class="progress"><div class="progress-bar" style="width:78%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Perempat Final</span><strong>48%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:48%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Semi Final</span><strong>25%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:25%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Final</span><strong>14%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:14%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>🏆 Juara Dunia</span><strong style="color:var(--gold)">8%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:8%"></div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Analisis SWOT</h3>
+<div class="swot">
+<div class="swot-box swot-s"><h4 style="color:#16a34a">Kekuatan</h4><ul>
+<li>Musiala &amp; Wirtz – duo kelas dunia</li>
+<li>Fleksibel secara taktis di bawah Nagelsmann</li>
+<li>Pertahanan kuat (Rüdiger, Schlotterbeck)</li>
+<li>Semangat tim yang terbarukan sejak Euro 2024</li>
+</ul></div>
+<div class="swot-box swot-w"><h4 style="color:#dc2626">Kelemahan</h4><ul>
+<li>Situasi kiper tidak menentu</li>
+<li>Tidak ada striker No. 9 kelas dunia</li>
+<li>Psikologi turnamen (trauma sejak 2018)</li>
+<li>Kedalaman skuad masih dipertanyakan</li>
+</ul></div>
+<div class="swot-box swot-o"><h4 style="color:#1d4ed8">Peluang</h4><ul>
+<li>Undian grup yang terjangkau</li>
+<li>Pemain muda mencapai usia terbaik</li>
+<li>Tanpa tekanan tuan rumah seperti Euro 2024</li>
+<li>Sistem Nagelsmann semakin matang</li>
+</ul></div>
+<div class="swot-box swot-t"><h4 style="color:#d97706">Ancaman</h4><ul>
+<li>Cedera Musiala/Wirtz</li>
+<li>Kondisi iklim (panas di AS)</li>
+<li>Jarak perjalanan yang jauh</li>
+<li>Tekanan mental setelah kegagalan</li>
+</ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAVORITES -->
+<section id="favorites">
+<div class="container">
+<h2>4. <span>Peringkat 10 Besar Favorit</span></h2>
+
+<div class="fav-item"><div class="fav-rank r1">1</div><div class="fav-info"><div class="fav-name">🇫🇷 Prancis</div><div style="font-size:12px;color:var(--muted)">Mbappé, Tchouaméni, Saliba | Pelatih: Deschamps | Finalis 2022</div></div><div class="fav-pct">16%</div></div>
+<div class="fav-item"><div class="fav-rank r2">2</div><div class="fav-info"><div class="fav-name">🇪🇸 Spanyol</div><div style="font-size:12px;color:var(--muted)">Yamal, Pedri, Rodri | Pelatih: de la Fuente | Juara Euro 2024</div></div><div class="fav-pct">14%</div></div>
+<div class="fav-item"><div class="fav-rank r3">3</div><div class="fav-info"><div class="fav-name">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</div><div style="font-size:12px;color:var(--muted)">Bellingham, Saka, Foden | Pelatih: Tuchel | Finalis Euro 2024</div></div><div class="fav-pct">13%</div></div>
+<div class="fav-item"><div class="fav-rank">4</div><div class="fav-info"><div class="fav-name">🇦🇷 Argentina</div><div style="font-size:12px;color:var(--muted)">Messi (38), Álvarez, Enzo Fernández | Pelatih: Scaloni | Juara Bertahan</div></div><div class="fav-pct">12%</div></div>
+<div class="fav-item"><div class="fav-rank">5</div><div class="fav-info"><div class="fav-name">🇧🇷 Brasil</div><div style="font-size:12px;color:var(--muted)">Vinícius Jr., Endrick, Rodrygo | Pelatih: Dorival Jr. | 5× Juara Dunia</div></div><div class="fav-pct">10%</div></div>
+<div class="fav-item"><div class="fav-rank">6</div><div class="fav-info"><div class="fav-name">🇩🇪 Jerman</div><div style="font-size:12px;color:var(--muted)">Musiala, Wirtz, Kimmich | Pelatih: Nagelsmann | 4× Juara Dunia</div></div><div class="fav-pct">8%</div></div>
+<div class="fav-item"><div class="fav-rank">7</div><div class="fav-info"><div class="fav-name">🇵🇹 Portugal</div><div style="font-size:12px;color:var(--muted)">B. Fernandes, B. Silva, Leão | Pelatih: Martinez | Skuad kuat</div></div><div class="fav-pct">7%</div></div>
+<div class="fav-item"><div class="fav-rank">8</div><div class="fav-info"><div class="fav-name">🇳🇱 Belanda</div><div style="font-size:12px;color:var(--muted)">Gakpo, de Jong, van Dijk | Pelatih: Koeman | Tim turnamen yang solid</div></div><div class="fav-pct">5%</div></div>
+<div class="fav-item"><div class="fav-rank">9</div><div class="fav-info"><div class="fav-name">🇧🇪 Belgia</div><div style="font-size:12px;color:var(--muted)">De Bruyne, Doku, Trossard | Pelatih: Tedesco | Kesempatan terakhir?</div></div><div class="fav-pct">3%</div></div>
+<div class="fav-item"><div class="fav-rank">10</div><div class="fav-info"><div class="fav-name">🇨🇴 Kolombia</div><div style="font-size:12px;color:var(--muted)">L. Díaz, J. Arias | Pelatih: Lorenzo | Kuda Hitam</div></div><div class="fav-pct">3%</div></div>
+
+<div class="card" style="margin-top:30px;">
+<h3>Power Ranking – Visualisasi</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill" style="width:94%;background:var(--gradient1)">94</div></div></div>
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--gradient1)">92</div></div></div>
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gradient1)">90</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--gradient2)">89</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--gradient2)">87</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--gradient2)">85</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--gradient3)">84</div></div></div>
+<div class="bar-row"><div class="bar-label">Belanda</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gradient3)">80</div></div></div>
+<div class="bar-row"><div class="bar-label">Belgia</div><div class="bar-track"><div class="bar-fill" style="width:76%;background:var(--gradient3)">76</div></div></div>
+<div class="bar-row"><div class="bar-label">Kolombia</div><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--gradient3)">74</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Penilaian Detail (Skala 1–10)</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Tim</th><th>Ofensif</th><th>Defensif</th><th>Skuad</th><th>Pelatih</th><th>Pengalaman</th><th>∑</th></tr>
+<tr><td>🇫🇷 Prancis</td><td>10</td><td>9</td><td>10</td><td>8</td><td>10</td><td><strong>9.4</strong></td></tr>
+<tr><td>🇪🇸 Spanyol</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td><strong>9.2</strong></td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td>9</td><td>8</td><td>10</td><td>9</td><td>8</td><td><strong>9.0</strong></td></tr>
+<tr><td>🇦🇷 Argentina</td><td>9</td><td>8</td><td>9</td><td>9</td><td>10</td><td><strong>8.9</strong></td></tr>
+<tr><td>🇧🇷 Brasil</td><td>10</td><td>7</td><td>9</td><td>7</td><td>9</td><td><strong>8.7</strong></td></tr>
+<tr><td>🇩🇪 Jerman</td><td>9</td><td>8</td><td>8</td><td>9</td><td>8</td><td><strong>8.5</strong></td></tr>
+<tr><td>🇵🇹 Portugal</td><td>9</td><td>8</td><td>9</td><td>8</td><td>7</td><td><strong>8.4</strong></td></tr>
+<tr><td>🇳🇱 Belanda</td><td>8</td><td>8</td><td>8</td><td>7</td><td>8</td><td><strong>8.0</strong></td></tr>
+<tr><td>🇧🇪 Belgia</td><td>8</td><td>7</td><td>7</td><td>7</td><td>8</td><td><strong>7.6</strong></td></tr>
+<tr><td>🇨🇴 Kolombia</td><td>8</td><td>7</td><td>7</td><td>7</td><td>7</td><td><strong>7.4</strong></td></tr>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BETTING -->
+<section id="betting">
+<div class="container">
+<h2>5. <span>Analisis Pasar Taruhan</span></h2>
+<p style="color:var(--danger);font-size:12px;margin-bottom:20px;">⚠️ Bukan ajakan berjudi. Analisis berbasis data untuk tujuan informasi semata.</p>
+
+<div class="card">
+<h3>Odds Juara Dunia – Ringkasan</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Tim</th><th>Rata-rata Odds</th><th>Probabilitas Tersirat</th></tr>
+<tr><td>🇫🇷 Prancis</td><td>6.00</td><td>16.7%</td></tr>
+<tr><td>🇪🇸 Spanyol</td><td>7.00</td><td>14.3%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td>7.00</td><td>14.3%</td></tr>
+<tr><td>🇦🇷 Argentina</td><td>8.00</td><td>12.5%</td></tr>
+<tr><td>🇧🇷 Brasil</td><td>9.00</td><td>11.1%</td></tr>
+<tr><td>🇩🇪 Jerman</td><td>11.00</td><td>9.1%</td></tr>
+<tr><td>🇵🇹 Portugal</td><td>13.00</td><td>7.7%</td></tr>
+<tr><td>🇳🇱 Belanda</td><td>17.00</td><td>5.9%</td></tr>
+<tr><td>🇧🇪 Belgia</td><td>26.00</td><td>3.8%</td></tr>
+<tr><td>🇨🇴 Kolombia</td><td>40.00</td><td>2.5%</td></tr>
+<tr><td>🇺🇸 AS</td><td>50.00</td><td>2.0%</td></tr>
+</table>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-top:10px;">Probabilitas tersirat = 1/odds. Jumlah &gt;100% karena margin bandar (~15–20%).</p>
+</div>
+
+<div class="card">
+<h3>Potensi Value Bet</h3>
+<div class="card-grid">
+<div class="card-small"><span class="tag tag-gold">Value Bet</span>
+<strong style="display:block;margin-top:8px;">🇩🇪 Jerman @ 11.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Grup yang terjangkau, Musiala/Wirtz di puncak performa, faktor Nagelsmann. Peluang nyata kemungkinan lebih tinggi dari yang ditunjukkan odds.</p></div>
+<div class="card-small"><span class="tag tag-gold">Kuda Hitam</span>
+<strong style="display:block;margin-top:8px;">🇨🇴 Kolombia @ 40.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Finalis Copa América 2024, Luis Díaz dalam performa puncak, chemistry tim yang kuat.</p></div>
+<div class="card-small"><span class="tag tag-blue">Kejutan</span>
+<strong style="display:block;margin-top:8px;">🇯🇵 Jepang @ 80.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Pemain-pemain kuat di liga top Eropa. Disiplin + taktik. Grup F berat namun berpotensi.</p></div>
+<div class="card-small"><span class="tag tag-green">Top Skor</span>
+<strong style="display:block;margin-top:8px;">Kylian Mbappé – Sepatu Emas</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Figur utama Prancis. Sudah 8 gol di 2022. Berada di puncak kariernya bersama Real Madrid.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- KNOCKOUT -->
+<section id="knockout">
+<div class="container">
+<h2>6. <span>Prakiraan Babak Gugur</span></h2>
+
+<div class="card">
+<h3>Perempat Final yang Paling Mungkin</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Pertandingan</th><th>Favorit</th><th>Peluang</th></tr>
+<tr><td>🇫🇷 Prancis vs. 🇳🇱 Belanda</td><td>Prancis</td><td>65%</td></tr>
+<tr><td>🇪🇸 Spanyol vs. 🇧🇷 Brasil</td><td>Spanyol</td><td>55%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris vs. 🇵🇹 Portugal</td><td>Inggris</td><td>52%</td></tr>
+<tr><td>🇦🇷 Argentina vs. 🇩🇪 Jerman</td><td>Argentina</td><td>55%</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h3>Semi Final yang Paling Mungkin</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Pertandingan</th><th>Favorit</th><th>Peluang</th></tr>
+<tr><td>🇫🇷 Prancis vs. 🇪🇸 Spanyol</td><td>Prancis</td><td>52%</td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris vs. 🇦🇷 Argentina</td><td>Inggris</td><td>50%</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--gold);">
+<h3 style="color:var(--gold);">★ Final yang Paling Mungkin</h3>
+<div style="text-align:center;padding:24px 0;">
+<div style="font-size:clamp(1.2rem,5vw,1.8rem);font-weight:800;color:var(--text);">🇫🇷 Prancis vs. Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+<p style="color:var(--muted);margin-top:8px;font-size:13px;">MetLife Stadium, New Jersey – 19 Juli 2026</p>
+<p style="margin-top:12px;font-size:14px;">Prediksi: <strong style="color:var(--gold)">Prancis</strong> – Bintang ke-3 untuk Les Bleus (52:48)</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Duel Kunci di Babak Gugur</h3>
+<ul style="list-style:none;font-size:14px;">
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Mbappé vs. Saka</strong> – Duel kecepatan generasi ini</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Musiala vs. Pedri</strong> – Pertarungan kreativitas di lini tengah</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Vinícius Jr. vs. Rodri</strong> – Dribel vs. Taktik</li>
+<li style="padding:8px 0;">⚔️ <strong>Bellingham vs. Tchouaméni</strong> – Raksasa box-to-box</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+<div class="container">
+<h2>7. <span>Statistik &amp; Visualisasi</span></h2>
+
+<div class="card">
+<h3>Probabilitas Juara</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill" style="width:16%;background:linear-gradient(90deg,#002395,#ED2939)">16%</div></div></div>
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:14%;background:linear-gradient(90deg,#c60b1e,#ffc400)">14%</div></div></div>
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:13%;background:#1d4ed8">13%</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:linear-gradient(90deg,#74acdf,#4a90d9)">12%</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#009c3b,#009c3b)">10%</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:linear-gradient(90deg,#444,#dd0000)">8%</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:linear-gradient(90deg,#006600,#ff0000)">7%</div></div></div>
+<div class="bar-row"><div class="bar-label">Lainnya</div><div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--muted)">20%</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Gelar Piala Dunia Historis</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">🇧🇷 Brasil</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:100%">5 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇩🇪 Jerman</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:80%">4 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇮🇹 Italia</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:80%">4 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇦🇷 Argentina</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:60%">3 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇫🇷 Prancis</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:40%">2 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇺🇾 Uruguay</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:40%">2 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:20%">1 gelar</div></div></div>
+<div class="bar-row"><div class="bar-label">🇪🇸 Spanyol</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:20%">1 gelar</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Estimasi Nilai Skuad (Top 8)</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--gradient1)">~€1.5 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gradient1)">~€1.4 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--gradient2)">~€1.3 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--gradient2)">~€1.25 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--gradient2)">~€1.1 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--gradient3)">~€1.0 M</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--gradient3)">~€950 Jt</div></div></div>
+<div class="bar-row"><div class="bar-label">Belanda</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--gradient3)">~€800 Jt</div></div></div>
+</div>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">2.7</div><div class="kpi-label">Rata-rata gol/pertandingan (PD 2022)</div></div>
+<div class="kpi"><div class="value">27.3</div><div class="kpi-label">Rata-rata usia skuad</div></div>
+<div class="kpi"><div class="value">€200 Jt</div><div class="kpi-label">Nilai pasar Mbappé</div></div>
+<div class="kpi"><div class="value">5</div><div class="kpi-label">Pendatang baru PD</div></div>
+</div>
+</div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+<div class="container">
+<h2>8. <span>Ringkasan Eksekutif</span></h2>
+<span class="exec-badge">Laporan Intelijen Premium</span>
+
+<div class="card" style="border-color:var(--gold);">
+<h3 style="color:var(--gold);">★ Siapa yang Akan Jadi Juara Dunia?</h3>
+<div class="table-wrap">
+<table>
+<tr><th>#</th><th>Tim</th><th>Peluang Juara</th><th>Alasan</th></tr>
+<tr><td>1</td><td>🇫🇷 Prancis</td><td><strong>16%</strong></td><td>Kedalaman skuad, Mbappé, pengalaman</td></tr>
+<tr><td>2</td><td>🇪🇸 Spanyol</td><td><strong>14%</strong></td><td>Skuad termuda di puncak, juara Euro</td></tr>
+<tr><td>3</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td><strong>13%</strong></td><td>Generasi emas di puncak performa</td></tr>
+<tr><td>4</td><td>🇦🇷 Argentina</td><td><strong>12%</strong></td><td>Mental juara, perpisahan Messi</td></tr>
+<tr><td>5</td><td>🇧🇷 Brasil</td><td><strong>10%</strong></td><td>Bakat, Vinícius Jr., haus gelar</td></tr>
+</table>
+</div>
+</div>
+
+<div class="card-grid">
+<div class="card-small">
+<h4 style="color:var(--accent)">Peluang Jerman</h4>
+<p style="font-size:14px;"><strong>Target realistis: Semi Final.</strong> Musiala dan Wirtz membentuk salah satu duet serang terbaik di dunia. Nagelsmann punya visi yang jelas. Grup bisa dijangkau. Peluang juara 8% — dark horse yang realistis.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Tim Kejutan</h4>
+<p style="font-size:14px;"><strong>🇨🇴 Kolombia.</strong> Finalis Copa América 2024, chemistry tim yang kuat, Luis Díaz dan Jhon Arias dalam performa terbaik. Bisa melangkah jauh dalam format baru (lebih banyak peluang bagi underdog).</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Taruhan Terbaik Berdasarkan Data</h4>
+<p style="font-size:14px;"><strong>Jerman Juara Dunia @ 11.00.</strong> Probabilitas tersirat 9.1%, estimasi nyata ~8–10%. Sedikit value + faktor emosional Piala Dunia pertama Musiala/Wirtz.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Risiko Terbesar bagi Favorit</h4>
+<p style="font-size:14px;"><strong>Beban &amp; Logistik.</strong> 8 pertandingan menuju gelar, jarak perjalanan yang sangat jauh, panas terik di stadion AS, waktu pemulihan yang singkat. Kedalaman skuad akan menjadi penentu.</p>
+</div>
+</div>
+
+<div class="card" style="text-align:center;padding:30px;">
+<p style="font-size:18px;font-weight:700;color:var(--accent);">Prediksi: Prancis Meraih Bintang Ke-3</p>
+<p style="color:var(--muted);margin-top:8px;">Kylian Mbappé menjadi pemain terbaik turnamen. Deschamps pensiun setelah gelar juara.</p>
+<div style="margin-top:20px;">
+<span class="tag tag-gold">Juara: Prancis</span>
+<span class="tag tag-blue">Runner-up: Inggris</span>
+<span class="tag tag-green">Kejutan: Kolombia (SF)</span>
+<span class="tag tag-red">Kekecewaan: Belgia (Fase Grup)</span>
+</div>
+</div>
+
+<div class="courtesy">
+<p>Dipersembahkan oleh</p>
+<p><strong>Dr. Jawa</strong></p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p><strong>Piala Dunia FIFA 2026 – Analisis Premium</strong></p>
+<p style="margin-top:5px;">Diterbitkan: Mei 2026 | Berbasis Data | Bukan Ajakan Berjudi</p>
+<p style="margin-top:5px;">Odds dan probabilitas merupakan estimasi berdasarkan data dan model yang tersedia.</p>
+<p style="margin-top:12px;font-size:13px;color:var(--accent2);font-weight:600;">Dipersembahkan oleh Dr. Jawa</p>
+</div>
+</footer>
+
+</body>
+</html>
