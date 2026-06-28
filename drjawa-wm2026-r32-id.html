@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Piala Dunia FIFA 2026 - Babak Gugur (32 Besar) Analisis</title>
+<style>
+/* =============================================
+   LIGHT THEME – MOBILE FIRST
+   ============================================= */
+:root {
+  --bg:       #f4f6fb;
+  --bg2:      #eef1f8;
+  --card:     #ffffff;
+  --card2:    #f0f3fa;
+  --accent:   #1a56db;
+  --accent2:  #7c3aed;
+  --gold:     #d97706;
+  --silver:   #6b7280;
+  --bronze:   #b45309;
+  --text:     #111827;
+  --text2:    #374151;
+  --muted:    #6b7280;
+  --danger:   #dc2626;
+  --success:  #16a34a;
+  --border:   #dde3f0;
+  --shadow:   0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+  --shadow-md:0 2px 8px rgba(0,0,0,0.09), 0 8px 24px rgba(0,0,0,0.06);
+  --gradient1: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+  --gradient2: linear-gradient(135deg, #0891b2 0%, #1a56db 100%);
+  --gradient3: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+  --hero-bg:  linear-gradient(145deg, #1e40af 0%, #5b21b6 60%, #831843 100%);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-text-size-adjust: 100%; overflow-x: hidden; min-height: 100vh;
+}
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+}
+nav .container {
+  display: flex; align-items: center; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding: 0 16px; height: 52px;
+}
+nav .container::-webkit-scrollbar { display: none; }
+nav .logo {
+  font-weight: 800; font-size: 15px; margin-right: 18px;
+  white-space: nowrap; flex-shrink: 0;
+  background: var(--gradient1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 12.5px;
+  font-weight: 500; white-space: nowrap; padding: 6px 10px;
+  border-radius: 8px; transition: background .15s, color .15s; flex-shrink: 0;
+}
+nav a:hover { background: var(--bg2); color: var(--accent); }
+.hero {
+  background: var(--hero-bg); padding: 48px 16px 40px;
+  text-align: center; color: #fff; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero h1 {
+  font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 900; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 8px; text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.hero .subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.82); margin-bottom: 28px; }
+.hero-meta {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 8px; max-width: 480px; margin: 0 auto;
+}
+.hero-meta .item {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px; padding: 10px 6px; text-align: center;
+}
+.hero-meta .num { font-size: 1.4rem; font-weight: 800; color: #fff; display: block; line-height: 1; }
+.hero-meta .label { font-size: 9px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; display: block; }
+.hero-stage {
+  display: inline-block; margin-bottom: 14px; padding: 5px 16px;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 99px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px; color: #fff;
+}
+section { padding: 36px 0; }
+section:nth-child(even) { background: var(--bg); }
+section:nth-child(odd) { background: var(--bg2); }
+h2 {
+  font-size: 1.25rem; font-weight: 800; color: var(--text);
+  margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+h2 span { color: var(--accent); }
+h2::before { content: ''; display: block; width: 4px; height: 22px; background: var(--gradient1); border-radius: 2px; flex-shrink: 0; }
+h3 { font-size: 1rem; font-weight: 700; color: var(--accent2); margin: 18px 0 10px; }
+h4 { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 14px 0 7px; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+.card-small { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+.kpi {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 12px; text-align: center; box-shadow: var(--shadow);
+}
+.kpi .value { font-size: 1.6rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.kpi .kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 5px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 340px; }
+th {
+  background: var(--bg2); color: var(--muted); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700;
+  padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(26,86,219,0.03); }
+.row-q td { background: rgba(22,163,74,0.06); }
+.row-q:hover td { background: rgba(22,163,74,0.10); }
+.row-out td { color: var(--muted); }
+.row-out:hover td { background: rgba(220,38,38,0.04); }
+.progress { background: var(--bg2); border-radius: 99px; height: 8px; overflow: hidden; margin: 4px 0; }
+.progress-bar { height: 100%; border-radius: 99px; background: var(--gradient2); }
+.progress-accent { background: var(--gradient1); }
+.progress-gold { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700; margin: 2px; }
+.tag-green { background: #dcfce7; color: #16a34a; }
+.tag-blue  { background: #dbeafe; color: #1d4ed8; }
+.tag-red   { background: #fee2e2; color: #dc2626; }
+.tag-gold  { background: #fef3c7; color: #d97706; }
+.groups-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.group-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+}
+.group-card .g-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.group-badge {
+  background: var(--gradient1); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 99px;
+}
+.mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mini-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); }
+.mini-table tr:last-child td { border-bottom: none; }
+.mini-table .pos { width: 18px; color: var(--muted); font-weight: 700; text-align: center; }
+.mini-table .pts { text-align: right; font-weight: 700; color: var(--text); width: 28px; }
+.dot { display:inline-block; width:7px; height:7px; border-radius:99px; margin-right:5px; vertical-align: middle; }
+.dot-w { background: var(--success); }
+.dot-r { background: var(--accent2); }
+.dot-q { background: var(--gold); }
+.dot-x { background: var(--danger); }
+.match-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.match-teams { font-size: 14.5px; font-weight: 700; color: var(--text); }
+.match-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.match-score { font-size: 1.1rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.win-bar { display: flex; height: 9px; border-radius: 99px; overflow: hidden; margin-top: 10px; background: var(--bg2); }
+.win-bar .a { background: var(--gradient1); }
+.win-bar .d { display: none; }
+.win-bar .b { background: var(--gradient3); }
+.win-legend { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 5px; }
+.played { border-color: var(--success); }
+.played .match-score { color: var(--success); }
+.pred { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text2); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.pred strong { color: var(--accent); font-size: 14px; font-weight: 800; }
+.pred .pp { color: var(--muted); font-size: 11px; }
+.fav-item {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 8px; box-shadow: var(--shadow);
+}
+.fav-rank { font-size: 1.3rem; font-weight: 900; min-width: 32px; text-align: center; }
+.fav-rank.r1 { color: var(--gold); }
+.fav-rank.r2 { color: var(--silver); }
+.fav-rank.r3 { color: var(--bronze); }
+.fav-info { flex: 1; min-width: 0; }
+.fav-name { font-weight: 700; font-size: 0.95rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.fav-pct { font-size: 1.25rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.swot-box { padding: 14px; border-radius: 10px; }
+.swot-s { background: #f0fdf4; border: 1px solid #bbf7d0; }
+.swot-w { background: #fff1f2; border: 1px solid #fecdd3; }
+.swot-o { background: #eff6ff; border: 1px solid #bfdbfe; }
+.swot-t { background: #fffbeb; border: 1px solid #fde68a; }
+.swot-box h4 { margin: 0 0 7px; font-size: 11px; }
+.swot-box ul { list-style: none; font-size: 12.5px; color: var(--text2); }
+.swot-box li { padding: 2px 0; }
+.swot-box li::before { content: "→ "; color: var(--muted); }
+.bar-chart { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-label { width: 80px; font-size: 12px; text-align: right; color: var(--text2); flex-shrink: 0; }
+.bar-track { flex: 1; height: 22px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 7px; font-size: 10.5px; font-weight: 700; color: #fff; }
+.bracket { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.bracket-round { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.bracket-round h4 { color: var(--accent); margin: 0 0 8px; }
+.bracket-match { font-size: 13px; padding: 5px 0; border-bottom: 1px dashed var(--border); color: var(--text2); }
+.bracket-match:last-child { border-bottom: none; }
+.bracket-match strong { color: var(--text); }
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 11.5px; background: var(--card); }
+.exec-badge { display: inline-block; background: var(--gradient1); color: #fff; padding: 4px 14px; border-radius: 99px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--text2); margin: 12px 0; }
+.note strong { color: var(--gold); }
+.courtesy {
+  margin-top: 28px; padding: 20px 0 4px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.courtesy p { font-size: 13px; color: var(--muted); }
+.courtesy strong { color: var(--accent2); font-size: 15px; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.card, .group-card, .fav-item, .kpi, .match-card { animation: fadeUp .4s ease both; }
+@media (min-width: 520px) {
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .groups-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 820px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 72px 24px 56px; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-meta { grid-template-columns: repeat(5, 1fr); max-width: 560px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 1.55rem; margin-bottom: 24px; }
+  .card { padding: 24px; margin-bottom: 20px; }
+  .card-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .groups-grid { grid-template-columns: repeat(3, 1fr); }
+  .bracket { grid-template-columns: repeat(2, 1fr); }
+  .bar-label { width: 110px; font-size: 13px; }
+  .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<span class="logo">⚽ PD 2026 · Gugur</span>
+<a href="#state">Status Turnamen</a>
+<a href="#groups">Hasil Grup</a>
+<a href="#r32">32 Besar</a>
+<a href="#germany">Jerman</a>
+<a href="#favorites">Favorit</a>
+<a href="#betting">Pasar Taruhan</a>
+<a href="#bracket">Bagan</a>
+<a href="#stats">Statistik</a>
+<a href="#summary">Ringkasan</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="container">
+<span class="hero-stage">Babak Gugur · 32 Besar</span>
+<h1>Piala Dunia FIFA 2026</h1>
+<p class="subtitle">AS • Meksiko • Kanada | Diperbarui: 28 Juni 2026 — Fase grup selesai, babak gugur berjalan</p>
+<div class="hero-meta">
+<div class="item"><span class="num">32</span><span class="label">Tim Tersisa</span></div>
+<div class="item"><span class="num">16</span><span class="label">Laga 32 Besar</span></div>
+<div class="item"><span class="num">16</span><span class="label">Tersingkir</span></div>
+<div class="item"><span class="num">1</span><span class="label">Laga Gugur</span></div>
+<div class="item"><span class="num">21</span><span class="label">Hari ke Final</span></div>
+</div>
+</div>
+</div>
+
+<!-- STATUS TURNAMEN -->
+<section id="state">
+<div class="container">
+<h2>1. <span>Status Turnamen — Posisi Saat Ini</span></h2>
+
+<div class="note"><strong>Konteks laporan.</strong> 72 laga fase grup telah selesai; 32 dari 48 tim lolos. Babak 32 Besar (babak baru pada 2026) sedang berjalan: laga gugur pertama dimainkan pada 28 Juni. Klasemen akhir dan bagan di bawah mencerminkan hasil resmi. Persentase prediktif adalah estimasi model — bukan kepastian. Angka dihitung ulang dari performa fase grup, bukan disalin dari edisi pra-turnamen.</div>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">72</div><div class="kpi-label">Laga grup dimainkan</div></div>
+<div class="kpi"><div class="value">9 / 32</div><div class="kpi-label">Tim Afrika tersisa (rekor)</div></div>
+<div class="kpi"><div class="value">1</div><div class="kpi-label">Laga 32 besar dimainkan</div></div>
+<div class="kpi"><div class="value">31</div><div class="kpi-label">Laga gugur tersisa</div></div>
+</div>
+
+<div class="card">
+<h3>Cerita Fase Grup</h3>
+<div class="card-grid">
+<div class="card-small"><span class="tag tag-red">Kejutan Utama</span>
+<strong style="display:block;margin-top:8px;">🇺🇾 Uruguay tersingkir</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Disalip ke posisi dua di Grup H oleh debutan 🇨🇻 Tanjung Verde. Nama besar terbesar yang tumbang di grup.</p></div>
+<div class="card-small"><span class="tag tag-gold">Tumbangnya Raksasa</span>
+<strong style="display:block;margin-top:8px;">🇪🇨 Ekuador 2–1 🇩🇪 Jerman</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Jerman tetap juara Grup E berkat selisih gol, tapi kekalahan ini menyingkap kerapuhan nyata.</p></div>
+<div class="card-small"><span class="tag tag-blue">Tim Terform</span>
+<strong style="display:block;margin-top:8px;">🇨🇭 Swiss juara Grup B</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Tujuh poin, di atas tuan rumah Kanada. Salah satu kampanye grup paling rapi di turnamen ini.</p></div>
+<div class="card-small"><span class="tag tag-green">Lonjakan Benua</span>
+<strong style="display:block;margin-top:8px;">Afrika kirim 9 ke 32 besar</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Maroko, Pantai Gading, Mesir, Tanjung Verde, Senegal, Aljazair, DR Kongo, Ghana &amp; Afrika Selatan — rekor CAF.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Yang Tersingkir di Fase Grup (16 Tim)</h3>
+<p style="font-size:13px;color:var(--muted);margin-bottom:8px;">Empat juru kunci ditambah empat peringkat tiga terlemah.</p>
+<div class="table-wrap"><table>
+<tr><th>Tersingkir</th><th>Grup</th><th>Alasan</th></tr>
+<tr class="row-out"><td>🇺🇾 Uruguay</td><td>H</td><td>Ke-3, kalah dari Tanjung Verde</td></tr>
+<tr class="row-out"><td>🇰🇷 Korea Selatan</td><td>A</td><td>Ke-3, terlemah di antara tim 3 poin</td></tr>
+<tr class="row-out"><td>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Skotlandia</td><td>C</td><td>Ke-3, selisih gol −3</td></tr>
+<tr class="row-out"><td>🇮🇷 Iran</td><td>G</td><td>Ke-3, tipis lepas dari slot ke-8</td></tr>
+<tr class="row-out"><td>🇨🇿 Ceko · 🇶🇦 Qatar · 🇭🇹 Haiti · 🇹🇷 Turki</td><td>A–D</td><td>Peringkat 4</td></tr>
+<tr class="row-out"><td>🇨🇼 Curaçao · 🇹🇳 Tunisia · 🇳🇿 Selandia Baru · 🇸🇦 Arab Saudi</td><td>E–H</td><td>Peringkat 4</td></tr>
+<tr class="row-out"><td>🇮🇶 Irak · 🇯🇴 Yordania · 🇺🇿 Uzbekistan · 🇵🇦 Panama</td><td>I–L</td><td>Peringkat 4</td></tr>
+</table></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px;">Asia menipis tajam: dari kontingen AFC hanya 🇦🇺 Australia dan 🇯🇵 Jepang yang tersisa.</p>
+</div>
+
+</div>
+</section>
+
+<!-- GRUP -->
+<section id="groups">
+<div class="container">
+<h2>2. <span>Klasemen Akhir Grup</span></h2>
+<p style="color:var(--muted);margin-bottom:16px;">Seluruh 12 grup selesai. <span class="dot dot-w"></span>Juara &nbsp; <span class="dot dot-r"></span>Runner-up &nbsp; <span class="dot dot-q"></span>Peringkat 3 lolos &nbsp; <span class="dot dot-x"></span>Tersingkir.</p>
+
+<div class="groups-grid">
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup A</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇲🇽 Meksiko</td><td class="pts">9</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇿🇦 Afrika Selatan</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-x"></span>🇰🇷 Korea Selatan</td><td class="pts">3</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇨🇿 Ceko</td><td class="pts">1</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup B</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇨🇭 Swiss</td><td class="pts">7</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇨🇦 Kanada</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇧🇦 Bosnia-H.</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇶🇦 Qatar</td><td class="pts">1</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup C</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇧🇷 Brasil</td><td class="pts">7</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇲🇦 Maroko</td><td class="pts">7</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-x"></span>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Skotlandia</td><td class="pts">3</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇭🇹 Haiti</td><td class="pts">0</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup D</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇺🇸 AS</td><td class="pts">6</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇦🇺 Australia</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇵🇾 Paraguay</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇹🇷 Turki</td><td class="pts">3</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup E</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇩🇪 Jerman</td><td class="pts">6</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇨🇮 Pantai Gading</td><td class="pts">6</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇪🇨 Ekuador</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇨🇼 Curaçao</td><td class="pts">1</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup F</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇳🇱 Belanda</td><td class="pts">7</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇯🇵 Jepang</td><td class="pts">5</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇸🇪 Swedia</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇹🇳 Tunisia</td><td class="pts">0</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup G</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇧🇪 Belgia</td><td class="pts">5</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇪🇬 Mesir</td><td class="pts">5</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-x"></span>🇮🇷 Iran</td><td class="pts">3</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇳🇿 Selandia Baru</td><td class="pts">1</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup H</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇪🇸 Spanyol</td><td class="pts">7</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇨🇻 Tanjung Verde</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-x"></span>🇺🇾 Uruguay</td><td class="pts">2</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇸🇦 Arab Saudi</td><td class="pts">1</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup I</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇫🇷 Prancis</td><td class="pts">9</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇳🇴 Norwegia</td><td class="pts">6</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇸🇳 Senegal</td><td class="pts">3</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇮🇶 Irak</td><td class="pts">0</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup J</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇦🇷 Argentina</td><td class="pts">9</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇦🇹 Austria</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇩🇿 Aljazair</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇯🇴 Yordania</td><td class="pts">0</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup K</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🇨🇴 Kolombia</td><td class="pts">6</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇵🇹 Portugal</td><td class="pts">4</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇨🇩 DR Kongo</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇺🇿 Uzbekistan</td><td class="pts">0</td></tr></table></div>
+
+<div class="group-card"><div class="g-header"><span class="group-badge">Grup L</span></div><table class="mini-table">
+<tr><td class="pos">1</td><td><span class="dot dot-w"></span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td class="pts">7</td></tr>
+<tr><td class="pos">2</td><td><span class="dot dot-r"></span>🇭🇷 Kroasia</td><td class="pts">6</td></tr>
+<tr><td class="pos">3</td><td><span class="dot dot-q"></span>🇬🇭 Ghana</td><td class="pts">4</td></tr>
+<tr><td class="pos">4</td><td><span class="dot dot-x"></span>🇵🇦 Panama</td><td class="pts">0</td></tr></table></div>
+
+</div>
+
+<div class="card" style="margin-top:18px;">
+<h3>Delapan Peringkat Tiga Terbaik</h3>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Tim</th><th>Grup</th><th>Poin</th><th>Status</th></tr>
+<tr class="row-q"><td>1</td><td>🇵🇾 Paraguay</td><td>D</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>2</td><td>🇪🇨 Ekuador</td><td>E</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>3</td><td>🇸🇪 Swedia</td><td>F</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>4</td><td>🇩🇿 Aljazair</td><td>J</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>5</td><td>🇨🇩 DR Kongo</td><td>K</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>6</td><td>🇬🇭 Ghana</td><td>L</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>7</td><td>🇧🇦 Bosnia-Herzegovina</td><td>B</td><td>4</td><td><span class="tag tag-green">Lolos</span></td></tr>
+<tr class="row-q"><td>8</td><td>🇸🇳 Senegal</td><td>I</td><td>3</td><td><span class="tag tag-green">Lolos (SG)</span></td></tr>
+<tr class="row-out"><td>9</td><td>🇮🇷 Iran</td><td>G</td><td>3</td><td><span class="tag tag-red">Keluar</span></td></tr>
+</table></div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px;">Senegal menyalip Iran untuk slot terakhir lewat selisih gol. Urutan: poin → selisih gol → gol → fair play → peringkat FIFA.</p>
+</div>
+
+</div>
+</section>
+
+<!-- 32 BESAR -->
+<section id="r32">
+<div class="container">
+<h2>3. <span>32 Besar — Laga per Laga</span></h2>
+<p style="color:var(--muted);margin-bottom:16px;">16 laga, 28 Juni – 3 Juli. Peluang menang adalah estimasi model (termasuk perpanjangan waktu / penalti); tiap laga yang belum dimainkan juga mencantumkan skor akhir paling mungkin. Hasil yang sudah dimainkan ditandai <span style="color:var(--success);font-weight:700;">hijau</span>.</p>
+
+<div class="match-card played">
+<div class="match-head"><div><div class="match-teams">🇿🇦 Afrika Selatan 0 – 1 🇨🇦 Kanada</div><div class="match-meta">28 Jun · SoFi Stadium, LA · Eustáquio 90+2'</div></div><div class="match-score">FT</div></div>
+<div class="win-bar"><div class="a" style="width:0%"></div><div class="d" style="width:0%"></div><div class="b" style="width:100%"></div></div>
+<div class="win-legend"><span>Afrika Selatan</span><span style="color:var(--success);font-weight:700;">Kanada → 16 Besar</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇩🇪 Jerman vs 🇵🇾 Paraguay</div><div class="match-meta">29 Jun · Gillette Stadium, Boston</div></div><div class="match-score">76% – 24%</div></div>
+<div class="win-bar"><div class="a" style="width:76%"></div><div class="d" style="width:8%"></div><div class="b" style="width:24%"></div></div>
+<div class="win-legend"><span>Jerman 76%</span><span>Paraguay 24%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~14% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇳🇱 Belanda vs 🇲🇦 Maroko</div><div class="match-meta">29 Jun · Estadio BBVA, Monterrey</div></div><div class="match-score">58% – 42%</div></div>
+<div class="win-bar"><div class="a" style="width:58%"></div><div class="d" style="width:10%"></div><div class="b" style="width:42%"></div></div>
+<div class="win-legend"><span>Belanda 58%</span><span>Maroko 42%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–1</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇧🇷 Brasil vs 🇯🇵 Jepang</div><div class="match-meta">29 Jun · NRG Stadium, Houston</div></div><div class="match-score">68% – 32%</div></div>
+<div class="win-bar"><div class="a" style="width:68%"></div><div class="d" style="width:9%"></div><div class="b" style="width:32%"></div></div>
+<div class="win-legend"><span>Brasil 68%</span><span>Jepang 32%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~13% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇫🇷 Prancis vs 🇸🇪 Swedia</div><div class="match-meta">30 Jun · MetLife Stadium, NJ</div></div><div class="match-score">78% – 22%</div></div>
+<div class="win-bar"><div class="a" style="width:78%"></div><div class="d" style="width:8%"></div><div class="b" style="width:22%"></div></div>
+<div class="win-legend"><span>Prancis 78%</span><span>Swedia 22%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~14% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇨🇮 Pantai Gading vs 🇳🇴 Norwegia</div><div class="match-meta">30 Jun · AT&amp;T Stadium, Dallas</div></div><div class="match-score">45% – 55%</div></div>
+<div class="win-bar"><div class="a" style="width:45%"></div><div class="d" style="width:10%"></div><div class="b" style="width:55%"></div></div>
+<div class="win-legend"><span>Pantai Gading 45%</span><span>Norwegia 55%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>1–2</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇲🇽 Meksiko vs 🇪🇨 Ekuador</div><div class="match-meta">30 Jun · Estadio Azteca, Kota Meksiko</div></div><div class="match-score">52% – 48%</div></div>
+<div class="win-bar"><div class="a" style="width:52%"></div><div class="d" style="width:11%"></div><div class="b" style="width:48%"></div></div>
+<div class="win-legend"><span>Meksiko 52% (tuan rumah)</span><span>Ekuador 48%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>1–0</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris vs 🇨🇩 DR Kongo</div><div class="match-meta">1 Jul · Mercedes-Benz Stadium, Atlanta</div></div><div class="match-score">80% – 20%</div></div>
+<div class="win-bar"><div class="a" style="width:80%"></div><div class="d" style="width:8%"></div><div class="b" style="width:20%"></div></div>
+<div class="win-legend"><span>Inggris 80%</span><span>DR Kongo 20%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~15% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇺🇸 AS vs 🇧🇦 Bosnia-H.</div><div class="match-meta">1 Jul · Levi's Stadium, San Francisco</div></div><div class="match-score">60% – 40%</div></div>
+<div class="win-bar"><div class="a" style="width:60%"></div><div class="d" style="width:11%"></div><div class="b" style="width:40%"></div></div>
+<div class="win-legend"><span>AS 60% (tuan rumah)</span><span>Bosnia 40%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>1–0</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇧🇪 Belgia vs 🇸🇳 Senegal</div><div class="match-meta">1 Jul · Lumen Field, Seattle</div></div><div class="match-score">58% – 42%</div></div>
+<div class="win-bar"><div class="a" style="width:58%"></div><div class="d" style="width:10%"></div><div class="b" style="width:42%"></div></div>
+<div class="win-legend"><span>Belgia 58%</span><span>Senegal 42%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–1</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇵🇹 Portugal vs 🇭🇷 Kroasia</div><div class="match-meta">2 Jul · BMO Field, Toronto</div></div><div class="match-score">53% – 47%</div></div>
+<div class="win-bar"><div class="a" style="width:53%"></div><div class="d" style="width:11%"></div><div class="b" style="width:47%"></div></div>
+<div class="win-legend"><span>Portugal 53%</span><span>Kroasia 47%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–1</strong> <span class="pp">· ~11% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇪🇸 Spanyol vs 🇦🇹 Austria</div><div class="match-meta">2 Jul · SoFi Stadium, LA</div></div><div class="match-score">78% – 22%</div></div>
+<div class="win-bar"><div class="a" style="width:78%"></div><div class="d" style="width:8%"></div><div class="b" style="width:22%"></div></div>
+<div class="win-legend"><span>Spanyol 78%</span><span>Austria 22%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~14% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇨🇭 Swiss vs 🇩🇿 Aljazair</div><div class="match-meta">2 Jul · BC Place, Vancouver</div></div><div class="match-score">60% – 40%</div></div>
+<div class="win-bar"><div class="a" style="width:60%"></div><div class="d" style="width:10%"></div><div class="b" style="width:40%"></div></div>
+<div class="win-legend"><span>Swiss 60%</span><span>Aljazair 40%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>1–0</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇦🇺 Australia vs 🇪🇬 Mesir</div><div class="match-meta">3 Jul · AT&amp;T Stadium, Dallas</div></div><div class="match-score">45% – 55%</div></div>
+<div class="win-bar"><div class="a" style="width:45%"></div><div class="d" style="width:10%"></div><div class="b" style="width:55%"></div></div>
+<div class="win-legend"><span>Australia 45%</span><span>Mesir 55%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>0–1</strong> <span class="pp">· ~12% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇦🇷 Argentina vs 🇨🇻 Tanjung Verde</div><div class="match-meta">3 Jul · Hard Rock Stadium, Miami</div></div><div class="match-score">82% – 18%</div></div>
+<div class="win-bar"><div class="a" style="width:82%"></div><div class="d" style="width:7%"></div><div class="b" style="width:18%"></div></div>
+<div class="win-legend"><span>Argentina 82%</span><span>Tanjung Verde 18%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>3–0</strong> <span class="pp">· ~13% peluang skor persis ini</span></div>
+</div>
+
+<div class="match-card">
+<div class="match-head"><div><div class="match-teams">🇨🇴 Kolombia vs 🇬🇭 Ghana</div><div class="match-meta">3 Jul · Arrowhead Stadium, Kansas City</div></div><div class="match-score">70% – 30%</div></div>
+<div class="win-bar"><div class="a" style="width:70%"></div><div class="d" style="width:9%"></div><div class="b" style="width:30%"></div></div>
+<div class="win-legend"><span>Kolombia 70%</span><span>Ghana 30%</span></div>
+<div class="pred">🔮 Prediksi skor akhir: <strong>2–0</strong> <span class="pp">· ~13% peluang skor persis ini</span></div>
+</div>
+
+<div class="card" style="margin-top:6px;">
+<h3>Laga Pilihan Babak Ini</h3>
+<ul style="list-style:none;font-size:14px;">
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">🔥 <strong>Portugal vs Kroasia</strong> — dua generasi emas yang menua, lemparan koin 53:47. Ronaldo vs Modrić, mungkin yang terakhir.</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">🔥 <strong>Belanda vs Maroko</strong> — semifinalis 2022 yang justru hidup sebagai underdog; Oranje tak boleh lambat panas.</li>
+<li style="padding:8px 0;">🔥 <strong>Meksiko vs Ekuador</strong> — gemuruh Azteca melawan tim yang sudah mengalahkan Jerman. Kandidat kejutan teratas.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- JERMAN -->
+<section id="germany">
+<div class="container">
+<h2>4. 🇩🇪 <span>Spesial Jerman — Lolos, tapi Goyah</span></h2>
+
+<div class="card">
+<h3>Tinjauan Grup E</h3>
+<p style="font-size:14px;">Jerman juara Grup E berkat selisih gol (6 poin, sama dengan Pantai Gading) tetapi kalah <strong>1–2 dari Ekuador</strong> di laga pamungkas — hasil yang menyingkap lini belakang lambat saat ditekan. Pasukan Nagelsmann menciptakan peluang, tapi masalah lama tetap ada: tidak ada striker tengah yang tajam untuk menghukum dominasi. Mereka menghadapi <strong>🇵🇾 Paraguay</strong> di 32 Besar — lawan disiplin berblok rendah yang akan bertahan dalam dan mengandalkan serangan balik.</p>
+</div>
+
+<div class="card">
+<h3>Prediksi Turnamen Terbaru (pascagrup)</h3>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Kalahkan Paraguay (32 Besar)</span><strong>76%</strong></div><div class="progress"><div class="progress-bar" style="width:76%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Capai Perempat Final</span><strong>42%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:42%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Capai Semifinal</span><strong>24%</strong></div><div class="progress"><div class="progress-bar progress-accent" style="width:24%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Capai Final</span><strong>13%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:13%"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>🏆 Juara Dunia</span><strong style="color:var(--gold)">7%</strong></div><div class="progress"><div class="progress-bar progress-gold" style="width:7%"></div></div></div>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-top:10px;">Peluang juara dipangkas dari 8% ke 7% setelah kalah dari Ekuador. Calon lawan 16 besar — Prancis atau Swedia — adalah ujian sebenarnya: kemungkinan bentrok dengan Prancis bisa jadi akhir perjalanan.</p>
+</div>
+
+<div class="card">
+<h3>Analisis SWOT Terbaru</h3>
+<div class="swot">
+<div class="swot-box swot-s"><h4 style="color:#16a34a">Kekuatan</h4><ul>
+<li>Musiala &amp; Wirtz tetap mesin kreatif</li>
+<li>Juara grup sulit meski sempat kalah</li>
+<li>Kimmich mengatur tempo lini tengah</li>
+<li>Undian 32 besar bersahabat vs Paraguay</li>
+</ul></div>
+<div class="swot-box swot-w"><h4 style="color:#dc2626">Kelemahan</h4><ul>
+<li>Tanpa penyerang tengah tajam — kutukan lama</li>
+<li>Garis tinggi dihukum kecepatan Ekuador</li>
+<li>Soal kiper masih belum tuntas</li>
+<li>Kebobolan gol kedua yang lunak saat tertekan</li>
+</ul></div>
+<div class="swot-box swot-o"><h4 style="color:#1d4ed8">Peluang</h4><ul>
+<li>Paraguay bertahan dalam — ruang untuk Musiala/Wirtz</li>
+<li>Raksasa bagan bawah (ARG/ESP) baru bertemu di akhir</li>
+<li>Reset momentum tersedia di babak gugur</li>
+<li>Rotasi menjaga kebugaran kaki</li>
+</ul></div>
+<div class="swot-box swot-t"><h4 style="color:#d97706">Ancaman</h4><ul>
+<li>Kemungkinan 16 besar lawan Prancis</li>
+<li>Tekanan gugur pada lini belakang rapuh</li>
+<li>Panas musim panas AS &amp; waktu pemulihan</li>
+<li>Satu kesalahan kini mengakhiri segalanya</li>
+</ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAVORIT -->
+<section id="favorites">
+<div class="container">
+<h2>5. <span>Favorit Juara Terbaru (32 Besar)</span></h2>
+<p style="color:var(--muted);margin-bottom:16px;">Dihitung ulang dari performa grup, sisi bagan, dan jalur tersisa. Persentase adalah peluang juara dan berjumlah 100% di seluruh 32 tim yang bertahan.</p>
+
+<div class="fav-item"><div class="fav-rank r1">1</div><div class="fav-info"><div class="fav-name">🇪🇸 Spanyol</div><div class="fav-sub">Juara Grup H · Juara Euro 2024 · Yamal &amp; Pedri panas</div></div><div class="fav-pct">15%</div></div>
+<div class="fav-item"><div class="fav-rank r2">2</div><div class="fav-info"><div class="fav-name">🇫🇷 Prancis</div><div class="fav-sub">Sempurna 9 poin Grup I · Mbappé tajam · skuad dalam</div></div><div class="fav-pct">15%</div></div>
+<div class="fav-item"><div class="fav-rank r3">3</div><div class="fav-info"><div class="fav-name">🇦🇷 Argentina</div><div class="fav-sub">Sempurna 9 poin Grup J · juara bertahan · tarian terakhir Messi</div></div><div class="fav-pct">13%</div></div>
+<div class="fav-item"><div class="fav-rank">4</div><div class="fav-info"><div class="fav-name">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</div><div class="fav-sub">Juara Grup L · Bellingham &amp; Saka · struktur Tuchel</div></div><div class="fav-pct">12%</div></div>
+<div class="fav-item"><div class="fav-rank">5</div><div class="fav-info"><div class="fav-name">🇧🇷 Brasil</div><div class="fav-sub">Juara Grup C hanya via SG atas Maroko · Vinícius Jr.</div></div><div class="fav-pct">10%</div></div>
+<div class="fav-item"><div class="fav-rank">6</div><div class="fav-info"><div class="fav-name">🇩🇪 Jerman</div><div class="fav-sub">Juara Grup E tapi kalah dari Ekuador · Musiala/Wirtz</div></div><div class="fav-pct">7%</div></div>
+<div class="fav-item"><div class="fav-rank">7</div><div class="fav-info"><div class="fav-name">🇵🇹 Portugal</div><div class="fav-sub">Hanya ke-2 di Grup K · menanti laga vs Kroasia</div></div><div class="fav-pct">6%</div></div>
+<div class="fav-item"><div class="fav-rank">8</div><div class="fav-info"><div class="fav-name">🇳🇱 Belanda</div><div class="fav-sub">Juara Grup F · dulu hadapi Maroko yang sulit</div></div><div class="fav-pct">6%</div></div>
+<div class="fav-item"><div class="fav-rank">9</div><div class="fav-info"><div class="fav-name">🇨🇴 Kolombia</div><div class="fav-sub">Kalahkan Portugal, juara Grup K · Luis Díaz menyala</div></div><div class="fav-pct">4%</div></div>
+<div class="fav-item"><div class="fav-rank">10</div><div class="fav-info"><div class="fav-name">🇲🇦 Maroko</div><div class="fav-sub">7 poin Grup C · semifinalis 2022, kembali berbahaya</div></div><div class="fav-pct">3%</div></div>
+
+<div class="card" style="margin-top:24px;">
+<h3>Power Ranking — Kandidat Tersisa</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:93%;background:var(--gradient1)">93</div></div></div>
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--gradient1)">92</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--gradient1)">90</div></div></div>
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:89%;background:var(--gradient2)">89</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--gradient2)">86</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--gradient2)">82</div></div></div>
+<div class="bar-row"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--gradient3)">81</div></div></div>
+<div class="bar-row"><div class="bar-label">Belanda</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--gradient3)">80</div></div></div>
+<div class="bar-row"><div class="bar-label">Kolombia</div><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--gradient3)">77</div></div></div>
+<div class="bar-row"><div class="bar-label">Maroko</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--gradient3)">75</div></div></div>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px;">Naik terbesar dibanding edisi pra-turnamen: Spanyol (juara Euro tampil bagus) dan Kolombia (juara grup berisi Portugal). Turun terbesar: Jerman, setelah kekalahan dari Ekuador menggerus nilainya.</p>
+</div>
+</div>
+</section>
+
+<!-- PASAR TARUHAN -->
+<section id="betting">
+<div class="container">
+<h2>6. <span>Pasar Taruhan — Pembaruan Babak Gugur</span></h2>
+<p style="color:var(--danger);font-size:12px;margin-bottom:18px;">⚠️ Bukan ajakan bertaruh. Analisis berbasis data, hanya untuk informasi.</p>
+
+<div class="card">
+<h3>Juara — Odds Indikatif</h3>
+<div class="table-wrap"><table>
+<tr><th>Tim</th><th>Odds Rata2</th><th>Peluang Implisit</th><th>Tren</th></tr>
+<tr><td>🇪🇸 Spanyol</td><td>6.50</td><td>15,4%</td><td><span class="tag tag-green">▲ masuk</span></td></tr>
+<tr><td>🇫🇷 Prancis</td><td>6.50</td><td>15,4%</td><td><span class="tag tag-green">▲ masuk</span></td></tr>
+<tr><td>🇦🇷 Argentina</td><td>7.50</td><td>13,3%</td><td><span class="tag tag-blue">— datar</span></td></tr>
+<tr><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td>8.00</td><td>12,5%</td><td><span class="tag tag-blue">— datar</span></td></tr>
+<tr><td>🇧🇷 Brasil</td><td>10.00</td><td>10,0%</td><td><span class="tag tag-red">▼ keluar</span></td></tr>
+<tr><td>🇩🇪 Jerman</td><td>15.00</td><td>6,7%</td><td><span class="tag tag-red">▼ keluar</span></td></tr>
+<tr><td>🇵🇹 Portugal</td><td>17.00</td><td>5,9%</td><td><span class="tag tag-blue">— datar</span></td></tr>
+<tr><td>🇳🇱 Belanda</td><td>17.00</td><td>5,9%</td><td><span class="tag tag-blue">— datar</span></td></tr>
+<tr><td>🇨🇴 Kolombia</td><td>26.00</td><td>3,8%</td><td><span class="tag tag-green">▲ masuk</span></td></tr>
+<tr><td>🇲🇦 Maroko</td><td>34.00</td><td>2,9%</td><td><span class="tag tag-green">▲ masuk</span></td></tr>
+</table></div>
+<p style="font-size:12px;color:var(--muted);margin-top:10px;">Peluang implisit = 1/odds; bandar menambah margin hingga ~115–120%. Jerman dan Brasil melebar setelah kampanye grup yang berat.</p>
+</div>
+
+<div class="card">
+<h3>Sudut Value untuk Babak Gugur</h3>
+<div class="card-grid">
+<div class="card-small"><span class="tag tag-gold">Value</span>
+<strong style="display:block;margin-top:8px;">🇲🇦 Maroko ke semifinal</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Semifinalis 2022, 7 poin grup, dan bagan bawah yang terbuka bila mereka melewati Belanda.</p></div>
+<div class="card-small"><span class="tag tag-gold">Kuda Hitam</span>
+<strong style="display:block;margin-top:8px;">🇨🇴 Kolombia @ 26.00</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Juara grup berisi Portugal. Luis Díaz salah satu pemain terbaik turnamen sejauh ini.</p></div>
+<div class="card-small"><span class="tag tag-blue">Underdog Hidup</span>
+<strong style="display:block;margin-top:8px;">🇪🇨 Ekuador vs Meksiko</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Sudah mengalahkan Jerman. Nyaris seimbang, dihargai seolah keunggulan kandang Meksiko lebih besar dari kenyataan.</p></div>
+<div class="card-small"><span class="tag tag-green">Sepatu Emas</span>
+<strong style="display:block;margin-top:8px;">Kylian Mbappé</strong>
+<p style="font-size:12px;color:var(--muted);margin-top:5px;">Grup sempurna Prancis dan jalur bagan atas termudah menjadikannya favorit model.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BAGAN -->
+<section id="bracket">
+<div class="container">
+<h2>7. <span>Proyeksi Jalur — 16 Besar hingga Final</span></h2>
+<p style="color:var(--muted);margin-bottom:16px;">Melihat <em>melampaui</em> babak 32 Besar: <strong>jika</strong> para pemenang 32 Besar yang diproyeksikan (Bagian 3) lolos, inilah jalur paling mungkin selanjutnya. Jadi tiap tim di bawah "16 Besar" adalah proyeksi tim yang lolos dari 32 Besar — misal "Prancis" calon pemenang Prancis–Swedia, "Jerman" dari Jerman–Paraguay. Satu pilihan per laga, bukan kepastian; bagan sudah tetap (tanpa undi ulang), setiap jalur diketahui.</p>
+
+<div class="bracket">
+<div class="bracket-round">
+<h4>16 Besar (babak berikutnya) — Bagan Atas</h4>
+<div class="bracket-match"><strong>Prancis</strong> kalahkan Jerman</div>
+<div class="bracket-match"><strong>Belanda</strong> kalahkan Kanada</div>
+<div class="bracket-match"><strong>Brasil</strong> kalahkan Norwegia</div>
+<div class="bracket-match"><strong>Inggris</strong> kalahkan Meksiko</div>
+</div>
+<div class="bracket-round">
+<h4>16 Besar (babak berikutnya) — Bagan Bawah</h4>
+<div class="bracket-match"><strong>Spanyol</strong> kalahkan Portugal</div>
+<div class="bracket-match"><strong>Belgia</strong> kalahkan AS</div>
+<div class="bracket-match"><strong>Argentina</strong> kalahkan Kolombia</div>
+<div class="bracket-match"><strong>Swiss</strong> kalahkan Mesir</div>
+</div>
+<div class="bracket-round">
+<h4>Perempat Final</h4>
+<div class="bracket-match"><strong>Prancis</strong> kalahkan Belanda</div>
+<div class="bracket-match"><strong>Inggris</strong> kalahkan Brasil</div>
+<div class="bracket-match"><strong>Spanyol</strong> kalahkan Belgia</div>
+<div class="bracket-match"><strong>Argentina</strong> kalahkan Swiss</div>
+</div>
+<div class="bracket-round">
+<h4>Semifinal</h4>
+<div class="bracket-match"><strong>Prancis</strong> kalahkan Inggris</div>
+<div class="bracket-match"><strong>Spanyol</strong> kalahkan Argentina</div>
+</div>
+</div>
+
+<div class="card" style="border-color:var(--gold);margin-top:14px;">
+<h3 style="color:var(--gold);">★ Final Paling Mungkin</h3>
+<div style="text-align:center;padding:22px 0;">
+<div style="font-size:clamp(1.2rem,5vw,1.8rem);font-weight:800;color:var(--text);">🇪🇸 Spanyol vs Prancis 🇫🇷</div>
+<p style="color:var(--muted);margin-top:8px;font-size:13px;">MetLife Stadium, New Jersey — 19 Juli 2026</p>
+<p style="margin-top:12px;font-size:14px;">Proyeksi: <strong style="color:var(--gold)">Spanyol</strong> menang tipis di final ketat (51:49) — gelar besar beruntun setelah Euro 2024.</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Duel Kunci Babak Gugur</h3>
+<ul style="list-style:none;font-size:14px;">
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Yamal vs Mbappé</strong> — duel generasi penentu pada final yang diproyeksikan</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Musiala vs Tchouaméni</strong> — kemungkinan penentu 16 besar Prancis–Jerman</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--border);">⚔️ <strong>Bellingham vs Vinícius Jr.</strong> — PF Inggris–Brasil, rekan klub Madrid jadi lawan</li>
+<li style="padding:8px 0;">⚔️ <strong>Messi vs Pedri</strong> — semifinal yang ingin disaksikan seluruh turnamen</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- STATISTIK -->
+<section id="stats">
+<div class="container">
+<h2>8. <span>Statistik &amp; Visualisasi</span></h2>
+
+<div class="card">
+<h3>Peluang Juara — 32 Besar</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:linear-gradient(90deg,#c60b1e,#ffc400)">15%</div></div></div>
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:linear-gradient(90deg,#002395,#ED2939)">15%</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill" style="width:13%;background:linear-gradient(90deg,#74acdf,#4a90d9)">13%</div></div></div>
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:12%;background:#1d4ed8">12%</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:10%;background:#009c3b">10%</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:7%;background:linear-gradient(90deg,#444,#dd0000)">7%</div></div></div>
+<div class="bar-row"><div class="bar-label">Lainnya</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--muted)">28%</div></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>32 Besar per Konfederasi</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">UEFA</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--gradient1)">13 tim</div></div></div>
+<div class="bar-row"><div class="bar-label">CAF</div><div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--gradient2)">9 tim (rekor)</div></div></div>
+<div class="bar-row"><div class="bar-label">CONMEBOL</div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--gradient3)">5 tim</div></div></div>
+<div class="bar-row"><div class="bar-label">CONCACAF</div><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--silver)">3 tim</div></div></div>
+<div class="bar-row"><div class="bar-label">AFC</div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--silver)">2 tim</div></div></div>
+</div>
+<p style="font-size:12px;color:var(--muted);margin-top:8px;">Sembilan wakil Afrika adalah terbanyak sepanjang sejarah Piala Dunia putra — kisah struktural utama fase grup.</p>
+</div>
+
+<div class="card">
+<h3>Poin Para Juara Grup</h3>
+<div class="bar-chart">
+<div class="bar-row"><div class="bar-label">Prancis</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:100%">9 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Argentina</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:100%">9 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Meksiko</div><div class="bar-track"><div class="bar-fill progress-gold" style="width:100%">9 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Spanyol</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--gradient1)">7 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Belanda</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--gradient1)">7 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Brasil</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--gradient1)">7 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Inggris</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--gradient1)">7 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Swiss</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--gradient1)">7 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">AS</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--gradient2)">6 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Jerman</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--gradient2)">6 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Kolombia</div><div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--gradient2)">6 poin</div></div></div>
+<div class="bar-row"><div class="bar-label">Belgia</div><div class="bar-track"><div class="bar-fill" style="width:56%;background:var(--gradient3)">5 poin</div></div></div>
+</div>
+</div>
+
+<div class="kpi-grid">
+<div class="kpi"><div class="value">32 → 16</div><div class="kpi-label">32 besar separuh lapangan</div></div>
+<div class="kpi"><div class="value">3</div><div class="kpi-label">Grup ditentukan selisih gol</div></div>
+<div class="kpi"><div class="value">9</div><div class="kpi-label">Tim Afrika di 32 besar</div></div>
+<div class="kpi"><div class="value">7</div><div class="kpi-label">Laga menuju gelar</div></div>
+</div>
+</div>
+</section>
+
+<!-- RINGKASAN -->
+<section id="summary">
+<div class="container">
+<h2>9. <span>Ringkasan Eksekutif</span></h2>
+<span class="exec-badge">Laporan Intelijen Babak Gugur</span>
+
+<div class="card" style="border-color:var(--gold);">
+<h3 style="color:var(--gold);">★ Siapa Juara Dunia?</h3>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Tim</th><th>Peluang Juara</th><th>Alasan</th></tr>
+<tr><td>1</td><td>🇪🇸 Spanyol</td><td><strong>15%</strong></td><td>Juara Euro, juara grup, Yamal/Pedri puncak</td></tr>
+<tr><td>2</td><td>🇫🇷 Prancis</td><td><strong>15%</strong></td><td>Grup sempurna, jalur bagan atas termudah, Mbappé</td></tr>
+<tr><td>3</td><td>🇦🇷 Argentina</td><td><strong>13%</strong></td><td>Juara bertahan, grup sempurna, mental juara</td></tr>
+<tr><td>4</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</td><td><strong>12%</strong></td><td>Juara grup, skuad dalam, struktur Tuchel</td></tr>
+<tr><td>5</td><td>🇧🇷 Brasil</td><td><strong>10%</strong></td><td>Talenta utuh, tapi hanya unggul SG atas Maroko</td></tr>
+</table></div>
+</div>
+
+<div class="card-grid">
+<div class="card-small">
+<h4 style="color:var(--accent)">Posisi Jerman</h4>
+<p style="font-size:14px;"><strong>Lolos dulu, lalu tersandung.</strong> Juara Grup E adalah tugas tuntas, tapi kalah dari Ekuador menyingkap serangan tanpa finisher dan lini belakang yang bisa dikejar. Paraguay seharusnya terlewati; kemungkinan 16 besar lawan Prancis adalah tempat perjalanan kemungkinan berakhir. Peluang juara: 7%.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Kejutan Turnamen</h4>
+<p style="font-size:14px;"><strong>🇲🇦 Maroko &amp; sepak bola Afrika.</strong> Sembilan tim CAF di 32 besar adalah rekor. Maroko (7 poin) membawa reputasi 2022; Tanjung Verde menyingkirkan Uruguay adalah dongengnya.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Taruhan Terbaik Menurut Data</h4>
+<p style="font-size:14px;"><strong>Maroko ke semifinal.</strong> Jalur bagan bawah dan kualitas nyata membuat odds-nya tampak murah dibanding estimasi model.</p>
+</div>
+<div class="card-small">
+<h4 style="color:var(--accent)">Risiko Terbesar Favorit</h4>
+<p style="font-size:14px;"><strong>Jebakan babak 16 besar.</strong> Prancis–Jerman, Belanda–Maroko dan Portugal–Kroasia (32 besar) adalah laga berat yang datang lebih awal. Satu malam buruk kini mengakhiri turnamen.</p>
+</div>
+</div>
+
+<div class="card" style="text-align:center;padding:30px;">
+<p style="font-size:18px;font-weight:700;color:var(--accent);">Proyeksi: Spanyol juara dua kali beruntun</p>
+<p style="color:var(--muted);margin-top:8px;">Pilihan yang direvisi dari edisi pra-turnamen (yang menjagokan Prancis): performa grup Spanyol dan bagan bawah yang lebih ramah mendorong mereka unggul tipis.</p>
+<div style="margin-top:20px;">
+<span class="tag tag-gold">Juara: Spanyol</span>
+<span class="tag tag-blue">Runner-up: Prancis</span>
+<span class="tag tag-green">Kejutan: Maroko (SF)</span>
+<span class="tag tag-red">Nama besar keluar: Uruguay (grup)</span>
+</div>
+</div>
+
+<div class="courtesy">
+<p>Dipersembahkan oleh</p>
+<p><strong>Dr. Jawa</strong></p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p><strong>Piala Dunia FIFA 2026 — Analisis Babak Gugur (32 Besar)</strong></p>
+<p style="margin-top:5px;">Diperbarui: 28 Juni 2026 | Fase grup selesai · 32 Besar berjalan | Bukan ajakan bertaruh</p>
+<p style="margin-top:5px;">Klasemen akhir dan bagan mencerminkan hasil resmi sejauh ini; semua persentase dan proyeksi bagan adalah estimasi model, bukan kepastian.</p>
+<p style="margin-top:12px;font-size:13px;color:var(--accent2);font-weight:600;">Dipersembahkan oleh Dr. Jawa</p>
+</div>
+</footer>
+
+</body>
+</html>

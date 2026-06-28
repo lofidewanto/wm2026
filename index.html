@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIFA World Cup 2026 - Premium Analysis</title>
+<title>FIFA World Cup 2026 - Premium Analysis Series</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,13 +15,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem;
+    padding: 2.5rem 1rem 3rem;
   }
 
   .hero {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
+    max-width: 720px;
   }
 
   .trophy {
@@ -65,23 +65,104 @@
     text-transform: uppercase;
   }
 
+  .intro {
+    margin-top: 1.1rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+
+  /* ---- development timeline ---- */
+  .timeline {
+    width: 100%;
+    max-width: 920px;
+    position: relative;
+  }
+
+  .edition {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .edition::before {            /* vertical line */
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0.4rem;
+    bottom: -2.75rem;
+    width: 2px;
+    background: linear-gradient(#1e2d45, #1e2d45 60%, transparent);
+  }
+
+  .edition:last-child::before { bottom: 0; }
+
+  .edition::after {             /* node dot */
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #0a0e1a;
+    border: 3px solid #3b82f6;
+  }
+
+  .edition.latest::after { border-color: #f6d365; box-shadow: 0 0 0 4px rgba(246,211,101,0.15); }
+
+  .edition-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .ed-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .ed-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .tag-live { background: linear-gradient(135deg, #f6d365, #fda085); color: #1a1206; }
+  .tag-past { background: #1e2d45; color: #94a3b8; }
+
+  .ed-title {
+    flex-basis: 100%;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-top: 0.15rem;
+  }
+
+  .ed-date { flex-basis: 100%; font-size: 0.82rem; color: #64748b; }
+
   .cards {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    justify-content: center;
-    max-width: 860px;
-    width: 100%;
+    gap: 1rem;
   }
 
   .card {
     background: #111827;
     border: 1px solid #1e2d45;
-    border-radius: 1.25rem;
-    padding: 2rem 2.5rem;
+    border-radius: 1rem;
+    padding: 1.4rem 1.25rem;
     text-align: center;
-    flex: 1 1 220px;
-    max-width: 260px;
+    flex: 1 1 200px;
+    max-width: 280px;
     text-decoration: none;
     color: inherit;
     transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
@@ -89,44 +170,47 @@
   }
 
   .card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     border-color: #3b82f6;
-    box-shadow: 0 12px 40px rgba(59,130,246,0.18);
+    box-shadow: 0 12px 36px rgba(59,130,246,0.16);
   }
 
+  .latest .card:hover { border-color: #f6d365; box-shadow: 0 12px 36px rgba(246,211,101,0.16); }
+
   .flag {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
+    font-size: 2.6rem;
+    margin-bottom: 0.7rem;
     display: block;
   }
 
   .lang-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #64748b;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
   }
 
   .lang-title {
-    font-size: 1.15rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: #f1f5f9;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
   }
 
   .lang-sub {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: #64748b;
+    line-height: 1.45;
   }
 
   .btn {
     display: inline-block;
-    margin-top: 1.25rem;
-    padding: 0.5rem 1.4rem;
+    margin-top: 1rem;
+    padding: 0.45rem 1.2rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 600;
     background: linear-gradient(135deg, #1a56db, #7c3aed);
     color: #fff;
@@ -134,13 +218,15 @@
     transition: opacity 0.2s;
   }
 
-  .card:hover .btn { opacity: 0.85; }
+  .latest .btn { background: linear-gradient(135deg, #d97706, #f6d365); color: #1a1206; }
+  .card:hover .btn { opacity: 0.88; }
 
   footer {
-    margin-top: 3rem;
+    margin-top: 2.5rem;
     font-size: 0.78rem;
     color: #334155;
     text-align: center;
+    line-height: 1.6;
   }
 </style>
 </head>
@@ -150,37 +236,85 @@
   <div class="trophy">&#127942;</div>
   <h1>FIFA World Cup 2026</h1>
   <p class="subtitle">USA &bull; Mexico &bull; Canada</p>
-  <span class="badge">Premium Analysis</span>
+  <span class="badge">Premium Analysis Series</span>
+  <p class="intro">Follow the tournament's development through successive data-driven editions &mdash;
+  from the pre-tournament group-draw preview to the live knockout stage. Each edition is available
+  in three languages. Newest edition first.</p>
 </div>
 
-<div class="cards">
-  <a class="card" href="drjawa-wm2026-en.html">
-    <span class="flag">&#127482;&#127480;</span>
-    <div class="lang-label">English</div>
-    <div class="lang-title">Premium Analysis</div>
-    <div class="lang-sub">FIFA World Cup 2026<br>Full report &amp; statistics</div>
-    <span class="btn">Read in English</span>
-  </a>
+<div class="timeline">
 
-  <a class="card" href="drjawa-wm2026-de.html">
-    <span class="flag">&#127465;&#127466;</span>
-    <div class="lang-label">Deutsch</div>
-    <div class="lang-title">Premium Analyse</div>
-    <div class="lang-sub">FIFA WM 2026<br>Vollständiger Bericht</div>
-    <span class="btn">Auf Deutsch lesen</span>
-  </a>
+  <!-- EDITION 02 -->
+  <section class="edition latest">
+    <div class="edition-head">
+      <span class="ed-num">Edition 02</span>
+      <span class="ed-tag tag-live">Latest &middot; 28 Jun 2026</span>
+      <span class="ed-title">Knockout Stage &mdash; Round of 32</span>
+      <span class="ed-date">Group stage complete &bull; all 16 R32 ties with win probabilities &amp; predicted scores &bull; projected bracket to the final</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="drjawa-wm2026-r32-en.html">
+        <span class="flag">&#127482;&#127480;</span>
+        <div class="lang-label">English</div>
+        <div class="lang-title">Knockout Analysis</div>
+        <div class="lang-sub">Round of 32<br>Standings, ties &amp; bracket</div>
+        <span class="btn">Read in English</span>
+      </a>
+      <a class="card" href="drjawa-wm2026-r32-de.html">
+        <span class="flag">&#127465;&#127466;</span>
+        <div class="lang-label">Deutsch</div>
+        <div class="lang-title">K.o.-Analyse</div>
+        <div class="lang-sub">Sechzehntelfinale<br>Tabellen, Duelle &amp; Baum</div>
+        <span class="btn">Auf Deutsch lesen</span>
+      </a>
+      <a class="card" href="drjawa-wm2026-r32-id.html">
+        <span class="flag">&#127470;&#127465;</span>
+        <div class="lang-label">Bahasa Indonesia</div>
+        <div class="lang-title">Analisis Babak Gugur</div>
+        <div class="lang-sub">32 Besar<br>Klasemen, laga &amp; bagan</div>
+        <span class="btn">Baca dalam Bahasa</span>
+      </a>
+    </div>
+  </section>
 
-  <a class="card" href="drjawa-wm2026-id.html">
-    <span class="flag">&#127470;&#127465;</span>
-    <div class="lang-label">Bahasa Indonesia</div>
-    <div class="lang-title">Analisis Premium</div>
-    <div class="lang-sub">Piala Dunia FIFA 2026<br>Laporan lengkap</div>
-    <span class="btn">Baca dalam Bahasa</span>
-  </a>
+  <!-- EDITION 01 -->
+  <section class="edition">
+    <div class="edition-head">
+      <span class="ed-num">Edition 01</span>
+      <span class="ed-tag tag-past">May 2026</span>
+      <span class="ed-title">Pre-Tournament &mdash; Group-Draw Preview</span>
+      <span class="ed-date">Full 48-team preview &bull; groups, favorites, betting markets &amp; predictions</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="drjawa-wm2026-en.html">
+        <span class="flag">&#127482;&#127480;</span>
+        <div class="lang-label">English</div>
+        <div class="lang-title">Premium Analysis</div>
+        <div class="lang-sub">FIFA World Cup 2026<br>Full report &amp; statistics</div>
+        <span class="btn">Read in English</span>
+      </a>
+      <a class="card" href="drjawa-wm2026-de.html">
+        <span class="flag">&#127465;&#127466;</span>
+        <div class="lang-label">Deutsch</div>
+        <div class="lang-title">Premium Analyse</div>
+        <div class="lang-sub">FIFA WM 2026<br>Vollst&auml;ndiger Bericht</div>
+        <span class="btn">Auf Deutsch lesen</span>
+      </a>
+      <a class="card" href="drjawa-wm2026-id.html">
+        <span class="flag">&#127470;&#127465;</span>
+        <div class="lang-label">Bahasa Indonesia</div>
+        <div class="lang-title">Analisis Premium</div>
+        <div class="lang-sub">Piala Dunia FIFA 2026<br>Laporan lengkap</div>
+        <span class="btn">Baca dalam Bahasa</span>
+      </a>
+    </div>
+  </section>
+
 </div>
 
 <footer>
-  &copy; 2026 drjawa &mdash; FIFA World Cup Premium Analysis &mdash; USA &bull; Mexico &bull; Canada
+  &copy; 2026 drjawa &mdash; FIFA World Cup 2026 Premium Analysis Series &mdash; USA &bull; Mexico &bull; Canada<br>
+  Forward-looking probabilities &amp; predicted scores are model estimates, not certainties.
 </footer>
 
 </body>
